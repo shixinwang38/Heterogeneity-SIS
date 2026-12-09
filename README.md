@@ -16,7 +16,7 @@ The [file manifest](FILE_MANIFEST.json) records the origin and current path of t
 
 # SIS研究代码与数据
 
-本目录由桌面SIS-code整理复制得到，来源文件保留不动。三个部分分别为：
+三个部分分别为：
 
 - [covid19](covid19/README.md)：美国、德国、俄罗斯的COVID-19数据处理和绘图。
 - [single_disease](single_disease/README.md)：单疾病Ri生成、SIS模拟、节点贡献及有限尺度分析。
@@ -61,4 +61,4 @@ Windows中“全部解压缩”可能默认新建同名子文件夹。请将解�
 | `covid19/usa/data/boundaries/tl_2019_us_county.zip` | 75.57 |
 | `covid19/usa/data/raw/daily/us-counties.csv.zip` | 26.98 |
 
-桌面SIS-code中的原始副本保留不动。尚未初始化Git仓库或上传GitHub。
+
