@@ -1,0 +1,1249 @@
+{
+  "files": [
+    {
+      "source": "covid-19/美国/数据/01_原始数据/SVI/SVI_2018_US_county.csv",
+      "destination": "covid19/usa/data/raw/svi/SVI_2018_US_county.csv",
+      "source_sha256": "1b5cfe7db1559b1928f492ef597dbd2b973ffd5b3c44160f156aea75cac26167",
+      "operation": "copy",
+      "sha256": "1b5cfe7db1559b1928f492ef597dbd2b973ffd5b3c44160f156aea75cac26167",
+      "bytes": 1885419
+    },
+    {
+      "source": "covid-19/美国/数据/01_原始数据/人口/co-est2019-alldata.csv",
+      "destination": "covid19/usa/data/raw/population/co-est2019-alldata.csv",
+      "source_sha256": "654032fbb805bc9a7c124ba04ad47e170f5d9dc9d4974a73edfc20598fde77d8",
+      "operation": "copy",
+      "sha256": "654032fbb805bc9a7c124ba04ad47e170f5d9dc9d4974a73edfc20598fde77d8",
+      "bytes": 3644730
+    },
+    {
+      "source": "covid-19/美国/数据/01_原始数据/疫情_日/us-counties-2020.csv",
+      "destination": "covid19/usa/data/raw/daily/us-counties-2020.csv.zip",
+      "source_sha256": "fd98d6c3a062c9e7f0ed10bc7d249601e0b2ee570f76e89d41101ec3aede3f25",
+      "operation": "lossless_zip",
+      "sha256": "002c45fc5bc6fc7f7dd79e9d13fd43d5ff31478448913ddf66b0479a2162a0d1",
+      "bytes": 9129501,
+      "unpacked_destination": "covid19/usa/data/raw/daily/us-counties-2020.csv",
+      "unpacked_sha256": "fd98d6c3a062c9e7f0ed10bc7d249601e0b2ee570f76e89d41101ec3aede3f25",
+      "unpacked_bytes": 35871900,
+      "zip_member": "us-counties-2020.csv"
+    },
+    {
+      "source": "covid-19/美国/数据/01_原始数据/疫情_日/us-counties-2021.csv",
+      "destination": "covid19/usa/data/raw/daily/us-counties-2021.csv.zip",
+      "source_sha256": "0241a7b280c2c8d0c748acf61407c93f5299fb24248232c8c82f203cd81b7793",
+      "operation": "lossless_zip",
+      "sha256": "81253b63e04cf02f688e3dc0902c03f9da9f83f71c9f01ef884352331d35f1a1",
+      "bytes": 13925025,
+      "unpacked_destination": "covid19/usa/data/raw/daily/us-counties-2021.csv",
+      "unpacked_sha256": "0241a7b280c2c8d0c748acf61407c93f5299fb24248232c8c82f203cd81b7793",
+      "unpacked_bytes": 50311433,
+      "zip_member": "us-counties-2021.csv"
+    },
+    {
+      "source": "covid-19/美国/数据/01_原始数据/疫情_日/us-counties-2022.csv",
+      "destination": "covid19/usa/data/raw/daily/us-counties-2022.csv.zip",
+      "source_sha256": "aca2381564bc370f71002d8c92efccb67ff5eee2083ada7ed3b8b0466240ac59",
+      "operation": "lossless_zip",
+      "sha256": "29cf131ff8aa3999b3ae4b89209cd9801b96b3cb76e7338814b7cd235ade9cff",
+      "bytes": 14453569,
+      "unpacked_destination": "covid19/usa/data/raw/daily/us-counties-2022.csv",
+      "unpacked_sha256": "aca2381564bc370f71002d8c92efccb67ff5eee2083ada7ed3b8b0466240ac59",
+      "unpacked_bytes": 51200840,
+      "zip_member": "us-counties-2022.csv"
+    },
+    {
+      "source": "covid-19/美国/数据/01_原始数据/疫情_日/us-counties-2023.csv",
+      "destination": "covid19/usa/data/raw/daily/us-counties-2023.csv",
+      "source_sha256": "e5a26692fa77b9fe5b83f059251252e93eed6422e5960dec8d9d8fb1aa609f0e",
+      "operation": "copy",
+      "sha256": "e5a26692fa77b9fe5b83f059251252e93eed6422e5960dec8d9d8fb1aa609f0e",
+      "bytes": 11541836
+    },
+    {
+      "source": "covid-19/美国/数据/01_原始数据/疫情_日/us-counties.csv",
+      "destination": "covid19/usa/data/raw/daily/us-counties.csv.zip",
+      "source_sha256": "dcb2715a71aaa2c9635f5b44594731bbba708c22fb202247790672e492a07ac0",
+      "operation": "lossless_zip",
+      "sha256": "eb6a07bc22ce4f890d3f8c596cc3bceed464d4722272a63665bbc54c171c9cf4",
+      "bytes": 28294949,
+      "unpacked_destination": "covid19/usa/data/raw/daily/us-counties.csv",
+      "unpacked_sha256": "dcb2715a71aaa2c9635f5b44594731bbba708c22fb202247790672e492a07ac0",
+      "unpacked_bytes": 104795654,
+      "zip_member": "us-counties.csv"
+    },
+    {
+      "source": "covid-19/美国/数据/01_原始数据/疫情_周/Weekly_United_States_COVID-19_Cases_and_Deaths_by_County_-_ARCHIVED.csv",
+      "destination": "covid19/usa/data/raw/weekly/Weekly_United_States_COVID-19_Cases_and_Deaths_by_County_-_ARCHIVED.csv.zip",
+      "source_sha256": "1aa0ce8fa866962939c3453ed01d1e8f57d46a1a774ccb3cde77ca956f42c20d",
+      "operation": "lossless_zip",
+      "sha256": "143be7e64541a1df40bc33b38333e352965b4a2afc5d4d80d4e56b9b111828f9",
+      "bytes": 5018483,
+      "unpacked_destination": "covid19/usa/data/raw/weekly/Weekly_United_States_COVID-19_Cases_and_Deaths_by_County_-_ARCHIVED.csv",
+      "unpacked_sha256": "1aa0ce8fa866962939c3453ed01d1e8f57d46a1a774ccb3cde77ca956f42c20d",
+      "unpacked_bytes": 28679256,
+      "zip_member": "Weekly_United_States_COVID-19_Cases_and_Deaths_by_County_-_ARCHIVED.csv"
+    },
+    {
+      "source": "covid-19/美国/数据/01_原始数据/县界/tl_2019_us_county.zip",
+      "destination": "covid19/usa/data/boundaries/tl_2019_us_county.zip",
+      "source_sha256": "4a2cdcc8a5d58caf88f9dc6595c4d89c51fdb56de738f615a8c5e3814dfcdea5",
+      "operation": "copy",
+      "sha256": "4a2cdcc8a5d58caf88f9dc6595c4d89c51fdb56de738f615a8c5e3814dfcdea5",
+      "bytes": 79237324
+    },
+    {
+      "source": "covid-19/美国/数据/02_预处理数据/COUNTY_BOUNDARY_2019_preprocessed.gpkg",
+      "destination": "covid19/usa/data/boundaries/COUNTY_BOUNDARY_2019_preprocessed.gpkg.zip",
+      "source_sha256": "8de3442e7cdfdd0f0e4f674c7c8189ea9e3d2e8837db4ad2c257ad1b4dc47968",
+      "operation": "lossless_zip",
+      "sha256": "c038711a8159a2bb8632ac8c9232e11ce380f768d6192c8b9e27f145389a7181",
+      "bytes": 76219779,
+      "unpacked_destination": "covid19/usa/data/boundaries/COUNTY_BOUNDARY_2019_preprocessed.gpkg",
+      "unpacked_sha256": "8de3442e7cdfdd0f0e4f674c7c8189ea9e3d2e8837db4ad2c257ad1b4dc47968",
+      "unpacked_bytes": 128425984,
+      "zip_member": "COUNTY_BOUNDARY_2019_preprocessed.gpkg"
+    },
+    {
+      "source": "covid-19/美国/数据/02_预处理数据/COUNTY_POPULATION_2010_2019_preprocessed.csv",
+      "destination": "covid19/usa/data/preprocessed/COUNTY_POPULATION_2010_2019_preprocessed.csv",
+      "source_sha256": "17bc84e3d71082c5aff74ab04fa1b66e28d721efc042b8c8768370d13e9c183c",
+      "operation": "copy",
+      "sha256": "17bc84e3d71082c5aff74ab04fa1b66e28d721efc042b8c8768370d13e9c183c",
+      "bytes": 438269
+    },
+    {
+      "source": "covid-19/美国/数据/02_预处理数据/COVID19_US_COUNTY_WEEKLY_preprocessed.csv",
+      "destination": "covid19/usa/data/preprocessed/COVID19_US_COUNTY_WEEKLY_preprocessed.csv.zip",
+      "source_sha256": "bce559fad026f16fefa11d48d78d84aedf95a5f178f21a66446d160ff000e23f",
+      "operation": "lossless_zip",
+      "sha256": "8fb5f26e80e61940db8d25a1e4d8f1aa83ef4180e6bdb79c711aa2e871fa20c7",
+      "bytes": 5536563,
+      "unpacked_destination": "covid19/usa/data/preprocessed/COVID19_US_COUNTY_WEEKLY_preprocessed.csv",
+      "unpacked_sha256": "bce559fad026f16fefa11d48d78d84aedf95a5f178f21a66446d160ff000e23f",
+      "unpacked_bytes": 33038402,
+      "zip_member": "COVID19_US_COUNTY_WEEKLY_preprocessed.csv"
+    },
+    {
+      "source": "covid-19/美国/数据/02_预处理数据/SVI2018_US_COUNTY_preprocessed.csv",
+      "destination": "covid19/usa/data/preprocessed/SVI2018_US_COUNTY_preprocessed.csv",
+      "source_sha256": "79d0267cddada0c6b0bc50fbda244e5414bbd64eb0a3774ffe9ba3f35ce15c1e",
+      "operation": "copy",
+      "sha256": "79d0267cddada0c6b0bc50fbda244e5414bbd64eb0a3774ffe9ba3f35ce15c1e",
+      "bytes": 1052044
+    },
+    {
+      "source": "covid-19/美国/数据/03_绘图输入/COUNTY_INFO.csv",
+      "destination": "covid19/usa/data/plot_inputs/COUNTY_INFO.csv",
+      "source_sha256": "fe9be6d811277ad1af52f0e2747fb7218b8e2dd4efb7b9273f2e859dca115345",
+      "operation": "copy",
+      "sha256": "fe9be6d811277ad1af52f0e2747fb7218b8e2dd4efb7b9273f2e859dca115345",
+      "bytes": 395809
+    },
+    {
+      "source": "covid-19/美国/数据/03_绘图输入/COVID_WEEKLY.csv",
+      "destination": "covid19/usa/data/plot_inputs/COVID_WEEKLY.csv.zip",
+      "source_sha256": "34602968f1fd6216e379508dcb88ff9da37d874ffa67c03d059660d257db315a",
+      "operation": "lossless_zip",
+      "sha256": "3f966a996b552e9f5d8ba80c5629033ecfc30cc87638a9844454272219f5b58c",
+      "bytes": 6939447,
+      "unpacked_destination": "covid19/usa/data/plot_inputs/COVID_WEEKLY.csv",
+      "unpacked_sha256": "34602968f1fd6216e379508dcb88ff9da37d874ffa67c03d059660d257db315a",
+      "unpacked_bytes": 27252701,
+      "zip_member": "COVID_WEEKLY.csv"
+    },
+    {
+      "source": "covid-19/美国/数据/03_绘图输入/周曲线汇总/01_全国县级五分组曲线数据.csv",
+      "destination": "covid19/usa/data/plot_inputs/weekly_reference/01_全国县级五分组曲线数据.csv",
+      "source_sha256": "2d4ff242ae97e0a8deac973017460e1631c1673c6aaff680a72c403c1e31839e",
+      "operation": "copy",
+      "sha256": "2d4ff242ae97e0a8deac973017460e1631c1673c6aaff680a72c403c1e31839e",
+      "bytes": 70369
+    },
+    {
+      "source": "covid-19/美国/数据/03_绘图输入/周曲线汇总/02_Kentucky州内五分组曲线数据.csv",
+      "destination": "covid19/usa/data/plot_inputs/weekly_reference/02_Kentucky州内五分组曲线数据.csv",
+      "source_sha256": "58c4f460e48cbe6444d747fee679249fe2bcff8dbadc3eb77cd13881b0f2672b",
+      "operation": "copy",
+      "sha256": "58c4f460e48cbe6444d747fee679249fe2bcff8dbadc3eb77cd13881b0f2672b",
+      "bytes": 101166
+    },
+    {
+      "source": "covid-19/美国/数据/03_绘图输入/周曲线汇总/03_全国与Kentucky节点日期.csv",
+      "destination": "covid19/usa/data/plot_inputs/weekly_reference/03_全国与Kentucky节点日期.csv",
+      "source_sha256": "08b90bf42b6deaa9be96d74765f7cede8bab14fbb7be6efc711e937d98c63d60",
+      "operation": "copy",
+      "sha256": "08b90bf42b6deaa9be96d74765f7cede8bab14fbb7be6efc711e937d98c63d60",
+      "bytes": 212
+    },
+    {
+      "source": "covid-19/美国/数据/03_绘图输入/地图汇总/01_美国州级_SVI异质性.csv",
+      "destination": "covid19/usa/data/plot_inputs/map_reference/01_美国州级_SVI异质性.csv",
+      "source_sha256": "9cba02a07c8e856197b42ce656083f1d0e26d8cd788bf38fe55b177de8f80eb7",
+      "operation": "copy",
+      "sha256": "9cba02a07c8e856197b42ce656083f1d0e26d8cd788bf38fe55b177de8f80eb7",
+      "bytes": 2638
+    },
+    {
+      "source": "covid-19/美国/数据/03_绘图输入/地图汇总/03_Kentucky县级_SVI排名.csv",
+      "destination": "covid19/usa/data/plot_inputs/map_reference/03_Kentucky县级_SVI排名.csv",
+      "source_sha256": "33325ed5b91739a7d6eab2a899f564f786de3b98ef05485e5723efbbee503718",
+      "operation": "copy",
+      "sha256": "33325ed5b91739a7d6eab2a899f564f786de3b98ef05485e5723efbbee503718",
+      "bytes": 5282
+    },
+    {
+      "source": "covid-19/美国/数据/03_绘图输入/日病例指标/00_县级暴发至峰值州级汇总.csv",
+      "destination": "covid19/usa/data/plot_inputs/daily_reference/00_县级暴发至峰值州级汇总.csv",
+      "source_sha256": "b592547e511efc1afd77d86cabdad212d9d744042c2986f4ff639ba51326b92b",
+      "operation": "copy",
+      "sha256": "b592547e511efc1afd77d86cabdad212d9d744042c2986f4ff639ba51326b92b",
+      "bytes": 18622
+    },
+    {
+      "source": "covid-19/美国/数据/03_绘图输入/日病例指标/00_县级暴发至峰值明细.csv",
+      "destination": "covid19/usa/data/plot_inputs/daily_reference/00_县级暴发至峰值明细.csv",
+      "source_sha256": "c2ef4494ce769d6d41e7eceb3127b69c250d179ed0480df85286b52fd383d1f3",
+      "operation": "copy",
+      "sha256": "c2ef4494ce769d6d41e7eceb3127b69c250d179ed0480df85286b52fd383d1f3",
+      "bytes": 310031
+    },
+    {
+      "source": "covid-19/美国/数据/03_绘图输入/日病例指标/01_BC县级阶段指标.csv",
+      "destination": "covid19/usa/data/plot_inputs/daily_reference/01_BC县级阶段指标.csv",
+      "source_sha256": "eb25de7d5a82a38addbc2f9ba6fbc1f428b112d7dd9c6f6f7d7f98e812604167",
+      "operation": "copy",
+      "sha256": "eb25de7d5a82a38addbc2f9ba6fbc1f428b112d7dd9c6f6f7d7f98e812604167",
+      "bytes": 654772
+    },
+    {
+      "source": "covid-19/美国/数据/03_绘图输入/日病例指标/01_BC州级指标.csv",
+      "destination": "covid19/usa/data/plot_inputs/daily_reference/01_BC州级指标.csv",
+      "source_sha256": "0d0738a986ce88e37af79bc210be676e8c4675e091affb6833c35f1aa67d2522",
+      "operation": "copy",
+      "sha256": "0d0738a986ce88e37af79bc210be676e8c4675e091affb6833c35f1aa67d2522",
+      "bytes": 6368
+    },
+    {
+      "source": "covid-19/美国/数据/03_绘图输入/日病例指标/01_县级播种日期标准差_州级汇总.csv",
+      "destination": "covid19/usa/data/plot_inputs/daily_reference/01_县级播种日期标准差_州级汇总.csv",
+      "source_sha256": "8ea02e667914f7805918d158c0942b09d516370a37a882a5b3f89f87f05a1d12",
+      "operation": "copy",
+      "sha256": "8ea02e667914f7805918d158c0942b09d516370a37a882a5b3f89f87f05a1d12",
+      "bytes": 3102
+    },
+    {
+      "source": "covid-19/美国/数据/03_绘图输入/日病例指标/02_州级播种校正暴发指标.csv",
+      "destination": "covid19/usa/data/plot_inputs/daily_reference/02_州级播种校正暴发指标.csv",
+      "source_sha256": "c58457937e6fb4e4658ccc2336a12f3175afe89c4d7d543b8e5548109b71c11e",
+      "operation": "copy",
+      "sha256": "c58457937e6fb4e4658ccc2336a12f3175afe89c4d7d543b8e5548109b71c11e",
+      "bytes": 7407
+    },
+    {
+      "source": "covid-19/美国/数据/03_绘图输入/日病例指标/04_县级异质性共同州名单.csv",
+      "destination": "covid19/usa/data/plot_inputs/daily_reference/04_县级异质性共同州名单.csv",
+      "source_sha256": "c3c73aa58ec534d46c03252ed3d62f2ffa7c48ef81266ef3576f1765deff38a2",
+      "operation": "copy",
+      "sha256": "c3c73aa58ec534d46c03252ed3d62f2ffa7c48ef81266ef3576f1765deff38a2",
+      "bytes": 2981
+    },
+    {
+      "source": "covid-19/美国/数据/03_绘图输入/日病例指标/04_县级疫情异质性州级汇总.csv",
+      "destination": "covid19/usa/data/plot_inputs/daily_reference/04_县级疫情异质性州级汇总.csv",
+      "source_sha256": "630961bff61cdd9a9867da015f65205c6a16c0065403cc7ed8446c723ef5a84d",
+      "operation": "copy",
+      "sha256": "630961bff61cdd9a9867da015f65205c6a16c0065403cc7ed8446c723ef5a84d",
+      "bytes": 16773
+    },
+    {
+      "source": "covid-19/美国/数据/03_绘图输入/日病例指标/SI散点归档/03_州级播种峰值指标.csv",
+      "destination": "covid19/usa/data/plot_inputs/daily_reference/si_scatter/03_州级播种峰值指标.csv",
+      "source_sha256": "93992d4b6c03c6856f8c73e20157872419a1c25b0140b9c701d7c423a73bc998",
+      "operation": "copy",
+      "sha256": "93992d4b6c03c6856f8c73e20157872419a1c25b0140b9c701d7c423a73bc998",
+      "bytes": 11644
+    },
+    {
+      "source": "covid-19/美国/数据/03_绘图输入/日病例指标/主图二维归档/03_州级播种峰值指标.csv",
+      "destination": "covid19/usa/data/plot_inputs/daily_reference/main_2d/03_州级播种峰值指标.csv",
+      "source_sha256": "05fe6fedfdc062ddac6ac100beddca4e894186b144509a9be78eb3be05b15915",
+      "operation": "copy",
+      "sha256": "05fe6fedfdc062ddac6ac100beddca4e894186b144509a9be78eb3be05b15915",
+      "bytes": 11643
+    },
+    {
+      "source": "covid-19/德国/原数据/31122019_Auszug_GV.xlsx",
+      "destination": "covid19/germany/data/raw/31122019_Auszug_GV.xlsx",
+      "source_sha256": "b51bc4730eaeb9fc78f4807691b8f825c8dfc797f307a743104a5dcf6341e252",
+      "operation": "copy",
+      "sha256": "b51bc4730eaeb9fc78f4807691b8f825c8dfc797f307a743104a5dcf6341e252",
+      "bytes": 2081995
+    },
+    {
+      "source": "covid-19/德国/原数据/Aktuell_Deutschland_SarsCov2_Infektionen.csv",
+      "destination": "covid19/germany/data/raw/Aktuell_Deutschland_SarsCov2_Infektionen.csv.zip",
+      "source_sha256": "fe87f5d2e29f0ccd95e9b7bc2cc61ff7ddb9bc4aa70abf9eeaeccac1cf33a3e1",
+      "operation": "lossless_zip",
+      "sha256": "dd08d6e17cfb3560538eb51f1577292a97c12489a5e8e544391069d327eb4960",
+      "bytes": 33312835,
+      "unpacked_destination": "covid19/germany/data/raw/Aktuell_Deutschland_SarsCov2_Infektionen.csv",
+      "unpacked_sha256": "fe87f5d2e29f0ccd95e9b7bc2cc61ff7ddb9bc4aa70abf9eeaeccac1cf33a3e1",
+      "unpacked_bytes": 413261580,
+      "zip_member": "Aktuell_Deutschland_SarsCov2_Infektionen.csv"
+    },
+    {
+      "source": "covid-19/德国/原数据/GISD_Release_2022_v1.3_Fortschreibung.zip",
+      "destination": "covid19/germany/data/raw/GISD_Release_2022_v1.3_Fortschreibung.zip",
+      "source_sha256": "ccd1f0689458b81520216f40f85c3a6aafbb057d7d6756ac9f12f602694d0514",
+      "operation": "copy",
+      "sha256": "ccd1f0689458b81520216f40f85c3a6aafbb057d7d6756ac9f12f602694d0514",
+      "bytes": 54154475
+    },
+    {
+      "source": "covid-19/德国/原数据/NUTS_RG_01M_2016_4326_LEVL_2.shp.zip",
+      "destination": "covid19/germany/data/raw/NUTS_RG_01M_2016_4326_LEVL_2.shp.zip",
+      "source_sha256": "b6e55e3af095ef27189556d7723f8ccfbe88da405c5ba8f55afdafe80d9b2a51",
+      "operation": "copy",
+      "sha256": "b6e55e3af095ef27189556d7723f8ccfbe88da405c5ba8f55afdafe80d9b2a51",
+      "bytes": 5643935
+    },
+    {
+      "source": "covid-19/德国/原数据/NUTS_RG_01M_2016_4326_LEVL_3.shp.zip",
+      "destination": "covid19/germany/data/raw/NUTS_RG_01M_2016_4326_LEVL_3.shp.zip",
+      "source_sha256": "9ec2a860abceb833957f7211c48a745427e678db46eab410f78a3080bf78b835",
+      "operation": "copy",
+      "sha256": "9ec2a860abceb833957f7211c48a745427e678db46eab410f78a3080bf78b835",
+      "bytes": 8767819
+    },
+    {
+      "source": "covid-19/德国/NUTS_RG_01M_2021_3035_LEVL_2.shp.zip",
+      "destination": "covid19/germany/data/boundaries/NUTS_RG_01M_2021_3035_LEVL_2.shp.zip",
+      "source_sha256": "fbd223e695d650c76b83d2b2b4f31900c37366f498e89e80587e371682273ee0",
+      "operation": "copy",
+      "sha256": "fbd223e695d650c76b83d2b2b4f31900c37366f498e89e80587e371682273ee0",
+      "bytes": 5087072
+    },
+    {
+      "source": "covid-19/德国/预处理数据/01_GERMANY_KREIS_INFO_2019.csv",
+      "destination": "covid19/germany/data/preprocessed/01_GERMANY_KREIS_INFO_2019.csv",
+      "source_sha256": "013bb9eccb11cddb483fec54ce079a93d33470b4860985f4c2163bcd9f43a106",
+      "operation": "copy",
+      "sha256": "013bb9eccb11cddb483fec54ce079a93d33470b4860985f4c2163bcd9f43a106",
+      "bytes": 91457
+    },
+    {
+      "source": "covid-19/德国/预处理数据/02_GERMANY_COVID_DAILY_KREIS.csv",
+      "destination": "covid19/germany/data/preprocessed/02_GERMANY_COVID_DAILY_KREIS.csv.zip",
+      "source_sha256": "c026c011d6aea4ffc8e81b795f75eba61e6339ec9bf7f67971adda9c5c394554",
+      "operation": "lossless_zip",
+      "sha256": "f660999dfd7434c903852dd69ea5308eb4731a2a8829af53e317033d40cb99bb",
+      "bytes": 5044896,
+      "unpacked_destination": "covid19/germany/data/preprocessed/02_GERMANY_COVID_DAILY_KREIS.csv",
+      "unpacked_sha256": "c026c011d6aea4ffc8e81b795f75eba61e6339ec9bf7f67971adda9c5c394554",
+      "unpacked_bytes": 83235704,
+      "zip_member": "02_GERMANY_COVID_DAILY_KREIS.csv"
+    },
+    {
+      "source": "covid-19/德国/预处理数据/03_GERMANY_NUTS2_SUMMARY_2019.csv",
+      "destination": "covid19/germany/data/preprocessed/03_GERMANY_NUTS2_SUMMARY_2019.csv",
+      "source_sha256": "d18f628f85a23dd91bf85b4b03f59202e8d7bc6d764ee97bcc90ec3abf990d26",
+      "operation": "copy",
+      "sha256": "d18f628f85a23dd91bf85b4b03f59202e8d7bc6d764ee97bcc90ec3abf990d26",
+      "bytes": 4034
+    },
+    {
+      "source": "covid-19/德国/预处理数据/04_GERMANY_STATE_SUMMARY_2019.csv",
+      "destination": "covid19/germany/data/preprocessed/04_GERMANY_STATE_SUMMARY_2019.csv",
+      "source_sha256": "e2971038f9bc8bb50e2272d6d743885f62db043ad9df1e56b3e676b3bd33a591",
+      "operation": "copy",
+      "sha256": "e2971038f9bc8bb50e2272d6d743885f62db043ad9df1e56b3e676b3bd33a591",
+      "bytes": 1764
+    },
+    {
+      "source": "covid-19/俄罗斯/原数据/Russia_COVID19_daily.txt",
+      "destination": "covid19/russia/data/raw/Russia_COVID19_daily.txt.zip",
+      "source_sha256": "165d8e8b0ff3c193603c8e59f2e955afc030dac13c2685242411b7aced660eb0",
+      "operation": "lossless_zip",
+      "sha256": "8dcec5a2ba8c50a42edbb0c2054cb4d4b1727e4604efda92f135c0225bb39b43",
+      "bytes": 1345888,
+      "unpacked_destination": "covid19/russia/data/raw/Russia_COVID19_daily.txt",
+      "unpacked_sha256": "165d8e8b0ff3c193603c8e59f2e955afc030dac13c2685242411b7aced660eb0",
+      "unpacked_bytes": 42533353,
+      "zip_member": "Russia_COVID19_daily.txt"
+    },
+    {
+      "source": "covid-19/俄罗斯/原数据/人口/Tabl-26-19.xlsx",
+      "destination": "covid19/russia/data/raw/population/Tabl-26-19.xlsx",
+      "source_sha256": "7f4ec4c97ebddd614e66ba227d035e8f4c9776ae0dbbc0008e6a9e5f76f6244e",
+      "operation": "copy",
+      "sha256": "7f4ec4c97ebddd614e66ba227d035e8f4c9776ae0dbbc0008e6a9e5f76f6244e",
+      "bytes": 1508521
+    },
+    {
+      "source": "covid-19/俄罗斯/geoBoundaries-RUS-ADM1-all.zip",
+      "destination": "covid19/russia/data/boundaries/geoBoundaries-RUS-ADM1-all.zip",
+      "source_sha256": "f73dee27dee850ddbcecb7088e8ae3df754be5eee6eaa4d124ca46a7e5b6f805",
+      "operation": "copy",
+      "sha256": "f73dee27dee850ddbcecb7088e8ae3df754be5eee6eaa4d124ca46a7e5b6f805",
+      "bytes": 53755590
+    },
+    {
+      "source": "covid-19/俄罗斯/预处理数据/01_Russia_COVID19_daily.csv",
+      "destination": "covid19/russia/data/preprocessed/01_Russia_COVID19_daily.csv",
+      "source_sha256": "98bdac6d54b7028a8c9123f75abedfab3d3045efb2bc8b09ea89202b832cdbab",
+      "operation": "copy",
+      "sha256": "98bdac6d54b7028a8c9123f75abedfab3d3045efb2bc8b09ea89202b832cdbab",
+      "bytes": 5384073
+    },
+    {
+      "source": "covid-19/俄罗斯/预处理数据/02_Russia_municipality_population2019.csv",
+      "destination": "covid19/russia/data/preprocessed/02_Russia_municipality_population2019.csv",
+      "source_sha256": "69e32df46b44fdf47fca1295bcdd2d889ab05c043659275e6247475f58e1c78d",
+      "operation": "copy",
+      "sha256": "69e32df46b44fdf47fca1295bcdd2d889ab05c043659275e6247475f58e1c78d",
+      "bytes": 400530
+    },
+    {
+      "source": "covid-19/俄罗斯/预处理数据/02_Russia_federal_subject_population2019.csv",
+      "destination": "covid19/russia/data/preprocessed/02_Russia_federal_subject_population2019.csv",
+      "source_sha256": "e4382db7ebc5f02a4b43c7aba40e9c621471c9e4dc79423849b86dddd9f5493e",
+      "operation": "copy",
+      "sha256": "e4382db7ebc5f02a4b43c7aba40e9c621471c9e4dc79423849b86dddd9f5493e",
+      "bytes": 9081
+    },
+    {
+      "source": "covid-19/俄罗斯/预处理数据/03_Russia_municipality_RSVI2018_population2019.csv",
+      "destination": "covid19/russia/data/preprocessed/03_Russia_municipality_RSVI2018_population2019.csv",
+      "source_sha256": "c66238ae98870b703a385eda69d646f3171f1fb6c4a5f2d07b24162f2ccef31f",
+      "operation": "copy",
+      "sha256": "c66238ae98870b703a385eda69d646f3171f1fb6c4a5f2d07b24162f2ccef31f",
+      "bytes": 748728
+    },
+    {
+      "source": "covid-19/俄罗斯/预处理数据/03_Russia_federal_subject_RSVI2018_population2019.csv",
+      "destination": "covid19/russia/data/preprocessed/03_Russia_federal_subject_RSVI2018_population2019.csv",
+      "source_sha256": "5f011f0bf3696d94717e8c87869f0f789ab9cb5f6ac61c995dc9c6b1d5778308",
+      "operation": "copy",
+      "sha256": "5f011f0bf3696d94717e8c87869f0f789ab9cb5f6ac61c995dc9c6b1d5778308",
+      "bytes": 26310
+    },
+    {
+      "source": "covid-19/俄罗斯/原数据/data_section6_112_v20250918_section_file.zip",
+      "destination": "covid19/russia/data/raw/data_section6_112_v20250918_section_file.zip",
+      "source_sha256": "1b30e8988c9ffc99e459d290bbda26bbd8b8e020904897cb3fbb01e773c8fe5d",
+      "operation": "copy",
+      "sha256": "1b30e8988c9ffc99e459d290bbda26bbd8b8e020904897cb3fbb01e773c8fe5d",
+      "bytes": 20510545
+    },
+    {
+      "source": "covid-19/俄罗斯/原数据/data_section8_112_v20250918_section_file.zip",
+      "destination": "covid19/russia/data/raw/data_section8_112_v20250918_section_file.zip",
+      "source_sha256": "25045c0d5acea23d3baebb04eb83c0a64eb27057b76e21c6c9138d7abe19aec3",
+      "operation": "copy",
+      "sha256": "25045c0d5acea23d3baebb04eb83c0a64eb27057b76e21c6c9138d7abe19aec3",
+      "bytes": 41832020
+    },
+    {
+      "source": "covid-19/俄罗斯/原数据/data_section12_112_v20250918_section_file.zip",
+      "destination": "covid19/russia/data/raw/data_section12_112_v20250918_section_file.zip",
+      "source_sha256": "937d7ce4c398fce150fb4ed8878ff18d4c54f7a615f0f27df31e27af8a8429a0",
+      "operation": "copy",
+      "sha256": "937d7ce4c398fce150fb4ed8878ff18d4c54f7a615f0f27df31e27af8a8429a0",
+      "bytes": 15087439
+    },
+    {
+      "source": "covid-19/俄罗斯/原数据/data_section31_112_v20250918.zip",
+      "destination": "covid19/russia/data/raw/data_section31_112_v20250918.zip",
+      "operation": "original_member_subset",
+      "retained_members": [
+        "data_Y48112014_parts/data_Y48112014_year2018_112_v20250918.csv"
+      ],
+      "original_archive_bytes": 3678245103,
+      "sha256": "ed7596fb46baa35aa145810af28c4cfa7ccea2705caf0b1b9a8dd902da36ea1d",
+      "bytes": 7185289
+    },
+    {
+      "source": "covid-19/俄罗斯/原数据/data_section32_112_v20250918.zip",
+      "destination": "covid19/russia/data/raw/data_section32_112_v20250918.zip",
+      "operation": "original_member_subset",
+      "retained_members": [
+        "data_Y48423005_parts/data_Y48423005_year2018_112_v20250918.csv",
+        "data_Y48423007_parts/data_Y48423007_year2018_112_v20250918.csv"
+      ],
+      "original_archive_bytes": 1327210993,
+      "sha256": "9bbd8b575f1e216f44d62fd290f3654be7ef2e69c98db58ac5c4cd1ebd572c09",
+      "bytes": 4520690
+    },
+    {
+      "source": "covid-19/俄罗斯/原数据/data_section33_112_v20250918_section_file.zip",
+      "destination": "covid19/russia/data/raw/data_section33_112_v20250918_section_file.zip",
+      "source_sha256": "8c8839c33c3b7790853b8baea504a3835b7430c7494ded79d02b591a7dddfd13",
+      "operation": "copy",
+      "sha256": "8c8839c33c3b7790853b8baea504a3835b7430c7494ded79d02b591a7dddfd13",
+      "bytes": 15787617
+    },
+    {
+      "source": "covid-19/俄罗斯/原数据/data_section34_112_v20250918_section_file.zip",
+      "destination": "covid19/russia/data/raw/data_section34_112_v20250918_section_file.zip",
+      "source_sha256": "acea393c92135a3ef533d4e039590574d3ae623af4ebbed19cc8d49c2f3ee7eb",
+      "operation": "copy",
+      "sha256": "acea393c92135a3ef533d4e039590574d3ae623af4ebbed19cc8d49c2f3ee7eb",
+      "bytes": 20335850
+    },
+    {
+      "source": "双疾病/示意图/3d_PRL_Nature_black_purple_cyan_blue.py",
+      "destination": "two_disease/schematics/3d_PRL_Nature_black_purple_cyan_blue.py",
+      "source_sha256": "dbe97cd5f0416968b2e364e73902d6febf325c1c15d08d335da913364b9370e3",
+      "operation": "copy",
+      "sha256": "dbe97cd5f0416968b2e364e73902d6febf325c1c15d08d335da913364b9370e3",
+      "bytes": 5636
+    },
+    {
+      "source": "双疾病/示意图/B示意图.py",
+      "destination": "two_disease/schematics/B示意图.py",
+      "source_sha256": "fc8a9e959a81f2ad34a510acb2f26f2c1e3918497e3c2d2b94eb8e6b9b935d58",
+      "operation": "copy",
+      "sha256": "fc8a9e959a81f2ad34a510acb2f26f2c1e3918497e3c2d2b94eb8e6b9b935d58",
+      "bytes": 26812
+    },
+    {
+      "source": "双疾病/示意图/相关系数示意图_PRL强化版_图4黑紫青蓝_刻度向内_3percent空白.py",
+      "destination": "two_disease/schematics/相关系数示意图_PRL强化版_图4黑紫青蓝_刻度向内_3percent空白.py",
+      "source_sha256": "7ec10fe562cb905871a6fd96726c31c00b105566ab4d21fe48bbe38193f36c37",
+      "operation": "copy",
+      "sha256": "7ec10fe562cb905871a6fd96726c31c00b105566ab4d21fe48bbe38193f36c37",
+      "bytes": 14322
+    },
+    {
+      "source": "双疾病/示意图/示意图2.py",
+      "destination": "two_disease/schematics/示意图2.py",
+      "source_sha256": "a8d5d0efdff54815ec94ea52b2f4efadc4daba7fbec03fa42754569e278690c2",
+      "operation": "copy",
+      "sha256": "a8d5d0efdff54815ec94ea52b2f4efadc4daba7fbec03fa42754569e278690c2",
+      "bytes": 22273
+    },
+    {
+      "source": "双疾病/lattice/code/SIS_2R_corr_lattice.cpp",
+      "destination": "two_disease/lattice/simulation/SIS_2R_corr_lattice.cpp",
+      "source_sha256": "4871a97f190ad682ebf0ab0cb4bff6421092cb9d339e13fcadea8918a241ab06",
+      "operation": "copy",
+      "sha256": "4871a97f190ad682ebf0ab0cb4bff6421092cb9d339e13fcadea8918a241ab06",
+      "bytes": 136968
+    },
+    {
+      "source": "双疾病/lattice/code/SIS_2R_xi4_core_lattice_scatter.cpp",
+      "destination": "two_disease/lattice/simulation/SIS_2R_xi4_core_lattice_scatter.cpp",
+      "source_sha256": "649c8f7ba57746275876a683b8d4484b083db6b2bdaa4030f64323265c9d4202",
+      "operation": "copy",
+      "sha256": "649c8f7ba57746275876a683b8d4484b083db6b2bdaa4030f64323265c9d4202",
+      "bytes": 53860
+    },
+    {
+      "source": "双疾病/lattice/code/SIS_2R_xi4_lattice_local_core_cluster_two_metrics_adaptive_repair.cpp",
+      "destination": "two_disease/lattice/simulation/SIS_2R_xi4_lattice_local_core_cluster_two_metrics_adaptive_repair.cpp",
+      "source_sha256": "48758267e17d9ca96ad1944723fe1f310df7ff51183b512b3ca81c05b457d7a3",
+      "operation": "copy",
+      "sha256": "48758267e17d9ca96ad1944723fe1f310df7ff51183b512b3ca81c05b457d7a3",
+      "bytes": 52760
+    },
+    {
+      "source": "双疾病/lattice/code/SIS_2R_xi_lattice.cpp",
+      "destination": "two_disease/lattice/simulation/SIS_2R_xi_lattice.cpp",
+      "source_sha256": "13f9dbf6ff0fde990605b285c7ee11265680faf61535adb8f37417496ca5c161",
+      "operation": "copy",
+      "sha256": "13f9dbf6ff0fde990605b285c7ee11265680faf61535adb8f37417496ca5c161",
+      "bytes": 129517
+    },
+    {
+      "source": "双疾病/lattice/code/SIS_2R_xi_lattice_space.cpp",
+      "destination": "two_disease/lattice/simulation/SIS_2R_xi_lattice_space.cpp",
+      "source_sha256": "09f6e408f78db8e5bc46a8a8effd1aebe52e89ea991d31904a8ffe0058131347",
+      "operation": "copy",
+      "sha256": "09f6e408f78db8e5bc46a8a8effd1aebe52e89ea991d31904a8ffe0058131347",
+      "bytes": 39793
+    },
+    {
+      "source": "双疾病/lattice/plot/corr_lattice_dual_y_xi4_PRL_Nature_manual_ticks_full_frame.py",
+      "destination": "two_disease/lattice/plotting/corr_lattice_dual_y_xi4_PRL_Nature_manual_ticks_full_frame.py",
+      "source_sha256": "78849bbe12f4df2f538ec5adf720a22db1d80ecaf91b8ca5d584acdb40d3079f",
+      "operation": "copy",
+      "sha256": "349ec3d685b7f6b7c33bad10a02e1fab909c9de3db663184e400ffc053331d9f",
+      "bytes": 21558
+    },
+    {
+      "source": "双疾病/lattice/plot/ext-stable_uniform_colors_output_folder_same_level.py",
+      "destination": "two_disease/lattice/plotting/ext-stable_uniform_colors_output_folder_same_level.py",
+      "source_sha256": "1f7891a5248791b9cd7741109d74f3400ba1504f5dce5beea9e70bf35b669fa0",
+      "operation": "copy",
+      "sha256": "d93c265d55fe66bf834ccab49649010c783337dc81b27693103f257ccf189a94",
+      "bytes": 31694
+    },
+    {
+      "source": "双疾病/lattice/plot/lattice-xi_PRL_fig13_newcolors_bottomleftticks.py",
+      "destination": "two_disease/lattice/plotting/lattice-xi_PRL_fig13_newcolors_bottomleftticks.py",
+      "source_sha256": "1190dafcece2eb0e5de2acd00250ccaacfcdae7aa91918b9dd2c4c7de2ed560b",
+      "operation": "copy",
+      "sha256": "0300fe965cf988a0e572e3a4b4f3b48dea5e55b425b149cf4df995fb8aa22bf6",
+      "bytes": 14565
+    },
+    {
+      "source": "双疾病/lattice/plot/lattice_xi4_local_core_cluster_six_figures_PRL_bold_for_2x4.py",
+      "destination": "two_disease/lattice/plotting/lattice_xi4_local_core_cluster_six_figures_PRL_bold_for_2x4.py",
+      "source_sha256": "cdb63e8977816dcd9e99fc928b8582c0d35a51b80e93a7aa80adccd1fe477e32",
+      "operation": "copy",
+      "sha256": "7f16dae366f6d44469e9866e29761d5c6ec5976bb0d6cbf5533b26bfc34bf9cb",
+      "bytes": 29271
+    },
+    {
+      "source": "双疾病/lattice/plot/two-R_PRL_axis_custom_xi1_endpoint_fixed.py",
+      "destination": "two_disease/lattice/plotting/two-R_PRL_axis_custom_xi1_endpoint_fixed.py",
+      "source_sha256": "db52d692f479c678958e3a8908c6a860c4bce94612ffaa012fc2702b20e71a74",
+      "operation": "copy",
+      "sha256": "96b2dc694d5c99063f7f2d15805464e391f98cdb1e5ceb921f5a375a3b0e2d46",
+      "bytes": 52322
+    },
+    {
+      "source": "双疾病/lattice/plot/三分类-三分支.py",
+      "destination": "two_disease/lattice/plotting/三分类-三分支.py",
+      "source_sha256": "eef7a9ea0160bfb871b8168d00b3f5c69eb3cdb168f7c3189038e33a063f9f72",
+      "operation": "copy",
+      "sha256": "aa20e7bb2be17f81ccbc1964e84fdf5d84ee1ef66010807d89606c5ff99bda74",
+      "bytes": 36434
+    },
+    {
+      "source": "双疾病/ER/code/SIS_2R_corr.cpp",
+      "destination": "two_disease/er/simulation/SIS_2R_corr.cpp",
+      "source_sha256": "379c8881ddc2e572e8dd64645f0f9e8e9ed557a6067a9b0ae4c5003e53a7e96d",
+      "operation": "copy",
+      "sha256": "379c8881ddc2e572e8dd64645f0f9e8e9ed557a6067a9b0ae4c5003e53a7e96d",
+      "bytes": 137458
+    },
+    {
+      "source": "双疾病/ER/code/SIS_2R_xi.cpp",
+      "destination": "two_disease/er/simulation/SIS_2R_xi.cpp",
+      "source_sha256": "be86f9319c8656ddc0eeca529246ad52bf6938b998e2a65933d5dd7161679e4b",
+      "operation": "copy",
+      "sha256": "be86f9319c8656ddc0eeca529246ad52bf6938b998e2a65933d5dd7161679e4b",
+      "bytes": 130218
+    },
+    {
+      "source": "双疾病/ER/code/SIS_2R_xi4_core_er_radius3.cpp",
+      "destination": "two_disease/er/simulation/SIS_2R_xi4_core_er_radius3.cpp",
+      "source_sha256": "61a6c230960b6547bd429537d7240a30b0632a1ceda54a3a9a87cb8483accc59",
+      "operation": "copy",
+      "sha256": "61a6c230960b6547bd429537d7240a30b0632a1ceda54a3a9a87cb8483accc59",
+      "bytes": 66641
+    },
+    {
+      "source": "双疾病/ER/code/SIS_2R_xi4_ER_local_core_radius3_cluster_two_metrics_adaptive_repair.cpp",
+      "destination": "two_disease/er/simulation/SIS_2R_xi4_ER_local_core_radius3_cluster_two_metrics_adaptive_repair.cpp",
+      "source_sha256": "9b224cda1e19f87d38f658b12d2d86d8e08d8305f31d188ea91b0ef4ff89a2a9",
+      "operation": "copy",
+      "sha256": "9b224cda1e19f87d38f658b12d2d86d8e08d8305f31d188ea91b0ef4ff89a2a9",
+      "bytes": 57971
+    },
+    {
+      "source": "双疾病/ER/plot/corr_lattice_dual_y_xi4_PRL_Nature_manual_ticks_full_frame.py",
+      "destination": "two_disease/er/plotting/corr_lattice_dual_y_xi4_PRL_Nature_manual_ticks_full_frame.py",
+      "source_sha256": "7d128ce570e32c3c80a67942293ed3aedf1fb8a31b390174718d0717d8061c2b",
+      "operation": "copy",
+      "sha256": "02252df00bda9d1ab8c67b504c9203cc6bb387e61af223e446932faca5f714cb",
+      "bytes": 21548
+    },
+    {
+      "source": "双疾病/ER/plot/ER-xi_PRL_fig13_newcolors_bottomleftticks.py",
+      "destination": "two_disease/er/plotting/ER-xi_PRL_fig13_newcolors_bottomleftticks.py",
+      "source_sha256": "aa4531472d95011303c1970ecfca5ca779757464ee3dd114d67990b60a1c226f",
+      "operation": "copy",
+      "sha256": "fb454ddfb3fb85fcfd80e7ff3007cb5c28bb13f2695c48e85b9068d9b3215205",
+      "bytes": 14555
+    },
+    {
+      "source": "双疾病/ER/plot/ER_xi4_local_core_radius3_cluster_six_figures_PRL_pair_shared_xaxis_bold_for_2x4.py",
+      "destination": "two_disease/er/plotting/ER_xi4_local_core_radius3_cluster_six_figures_PRL_pair_shared_xaxis_bold_for_2x4.py",
+      "source_sha256": "530a8a3f11f53cf2bb56d12f3f39e04aa64827f528b6c9168db42d6152023775",
+      "operation": "copy",
+      "sha256": "df12576950150484c3bbcc2a9fd0cfce8acf78b27caf0adca24681a6efce614a",
+      "bytes": 33786
+    },
+    {
+      "source": "双疾病/ER/plot/ext-stable_ER_uniform_colors_three_ticks_samelevel_output.py",
+      "destination": "two_disease/er/plotting/ext-stable_ER_uniform_colors_three_ticks_samelevel_output.py",
+      "source_sha256": "89f7f68b5321851f2f251ac385567d1ffecbedb3547292c2a35f2fad5f32cdf6",
+      "operation": "copy",
+      "sha256": "832e5451140fbd4fb8a2b7ab9cdf82107f1f0218f80370552e921b4b9227acb4",
+      "bytes": 28568
+    },
+    {
+      "source": "双疾病/ER/plot/two-R_PRL_axis_custom_xi1_endpoint_fixed.py",
+      "destination": "two_disease/er/plotting/two-R_PRL_axis_custom_xi1_endpoint_fixed.py",
+      "source_sha256": "ea8ace9d6d32d34c2d02deef7013a651a9724a22ddf548c817dd7af49bf87334",
+      "operation": "copy",
+      "sha256": "1f9e5acd7c602fd654a18768b3a683b017d155dc2364a6e863e44d8724898cdb",
+      "bytes": 52312
+    },
+    {
+      "source": "单疾病/示意图/space.py",
+      "destination": "single_disease/schematics/space.py",
+      "source_sha256": "12fac9b346b37bb0484d50b956401965052f55b79f35594f6f4cd97eb7fe1bde",
+      "operation": "copy",
+      "sha256": "12fac9b346b37bb0484d50b956401965052f55b79f35594f6f4cd97eb7fe1bde",
+      "bytes": 16174
+    },
+    {
+      "source": "单疾病/示意图/μ图.py",
+      "destination": "single_disease/schematics/μ图.py",
+      "source_sha256": "cdb25660925c5e05e0e2357b8843c4945ffb05529eaa6e3c894d5672e5030da1",
+      "operation": "copy",
+      "sha256": "cdb25660925c5e05e0e2357b8843c4945ffb05529eaa6e3c894d5672e5030da1",
+      "bytes": 13393
+    },
+    {
+      "source": "单疾病/plot/多尺度验证/μc-ρ.py",
+      "destination": "single_disease/plotting/finite_size/μc-ρ.py",
+      "source_sha256": "d7ea12a40f21c8e83fe09d09ec7b5d2033b09541c1f0297b8cd68834c73c1633",
+      "operation": "copy",
+      "sha256": "be40aee084efaad56ef85a77b5e98d655fe6878246a58fbb29275143dfee4d0a",
+      "bytes": 10181
+    },
+    {
+      "source": "单疾病/plot/多种分布/分布图A.py",
+      "destination": "single_disease/plotting/distribution_comparison/分布图A.py",
+      "source_sha256": "f122b2dee9fe44ccebde510fcd2c738105d9a7b1c6539144ed3d27a07b97c056",
+      "operation": "copy",
+      "sha256": "f122b2dee9fe44ccebde510fcd2c738105d9a7b1c6539144ed3d27a07b97c056",
+      "bytes": 6254
+    },
+    {
+      "source": "单疾病/plot/多种分布/图B.py",
+      "destination": "single_disease/plotting/distribution_comparison/图B.py",
+      "source_sha256": "3cbf69f40ec00494ec69a1e4a58f5694d105eba9f4aa13ffa2c442d7f60afdd3",
+      "operation": "copy",
+      "sha256": "3cbf69f40ec00494ec69a1e4a58f5694d105eba9f4aa13ffa2c442d7f60afdd3",
+      "bytes": 14851
+    },
+    {
+      "source": "单疾病/plot/多种分布/图Bdata.py",
+      "destination": "single_disease/plotting/distribution_comparison/图Bdata.py",
+      "source_sha256": "1bdac03412b308d48b1ccd23c792aa850741257efb75b74a56b5a0d0c83a27d1",
+      "operation": "copy",
+      "sha256": "1bdac03412b308d48b1ccd23c792aa850741257efb75b74a56b5a0d0c83a27d1",
+      "bytes": 15130
+    },
+    {
+      "source": "单疾病/plot/正态分布/k.py",
+      "destination": "single_disease/plotting/normal/k.py",
+      "source_sha256": "4476d42c3c810312930a4d420e0f6f41885e6fbf6484e22951b9682403ccf67d",
+      "operation": "copy",
+      "sha256": "0bf21bc1217d04e2d86c49ddab7ec0e5bfc48b9c12aaac3d3ced773ecaa3d4aa",
+      "bytes": 25398
+    },
+    {
+      "source": "单疾病/plot/正态分布/Ri-5-简.py",
+      "destination": "single_disease/plotting/normal/Ri-5-简.py",
+      "source_sha256": "cef730f3b35ec5d115c72389287e9f77e67e65cced1d8fb0256123cac97f5dc5",
+      "operation": "copy",
+      "sha256": "b726f8018efc8c6814526a1dff8803a0d1cc84d05bb19c85a9e54fa5f4a149fd",
+      "bytes": 36405
+    },
+    {
+      "source": "单疾病/plot/正态分布/ρ-R.py",
+      "destination": "single_disease/plotting/normal/ρ-R.py",
+      "source_sha256": "3b4ecac779f6b659348bd69499cadc9503df8992e1c5c44cb3bd9a8537d205ca",
+      "operation": "copy",
+      "sha256": "5f4030ffb515ac3f7b879299f3e509461775e625e7596f06614798bbf0fd2a2c",
+      "bytes": 20163
+    },
+    {
+      "source": "单疾病/plot/正态分布/ρ-μ.py",
+      "destination": "single_disease/plotting/normal/ρ-μ.py",
+      "source_sha256": "7dd81ac31007ed3ee9b0666e9770b139515426b3b91fe4128a9e869ac03b74bd",
+      "operation": "copy",
+      "sha256": "1bba8ccfe153d13afb3d1ea07f5b17fb8a120a4836dd3259d8c237886d945ab1",
+      "bytes": 22125
+    },
+    {
+      "source": "单疾病/plot/正态分布/σ-R.py",
+      "destination": "single_disease/plotting/normal/σ-R.py",
+      "source_sha256": "83c1418cce4f84b87e646452987ceae236ff4bef6097f53c7c8b12dcc5beece9",
+      "operation": "copy",
+      "sha256": "baf6d2d771c4f2a80887ca77b01dce1198722360df4b9cd64eb9c306e2cef32e",
+      "bytes": 21869
+    },
+    {
+      "source": "单疾病/plot/正态分布/σ-μ.py",
+      "destination": "single_disease/plotting/normal/σ-μ.py",
+      "source_sha256": "4d27528e791ffa7e9d996bb182367d116aab33662caae2b1b46e2e20b855b6fa",
+      "operation": "copy",
+      "sha256": "52d19b2d6b8fe4d3c8bf8fade66554bcf19ec04c88170673218faa114ad68610",
+      "bytes": 27295
+    },
+    {
+      "source": "单疾病/code/Gamma 分布/bata-mu.cpp",
+      "destination": "single_disease/simulation/gamma/bata-mu.cpp",
+      "source_sha256": "d9f284619b53077acde64f2490317f103bc4a4ad312a366889291c9039db7451",
+      "operation": "copy",
+      "sha256": "d9f284619b53077acde64f2490317f103bc4a4ad312a366889291c9039db7451",
+      "bytes": 28404
+    },
+    {
+      "source": "单疾病/code/Gamma 分布/Gamma分布.md",
+      "destination": "single_disease/simulation/gamma/Gamma分布.md",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "operation": "copy",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "单疾病/code/Gamma 分布/SIS_single_density_fixed_Ri_dir.cpp",
+      "destination": "single_disease/simulation/gamma/SIS_single_density_fixed_Ri_dir.cpp",
+      "source_sha256": "67956294aed8c0e07ea0b0c5b8f6f5cac8f34f3b7de461fb250f63bea826d8eb",
+      "operation": "copy",
+      "sha256": "67956294aed8c0e07ea0b0c5b8f6f5cac8f34f3b7de461fb250f63bea826d8eb",
+      "bytes": 30307
+    },
+    {
+      "source": "单疾病/code/均匀分布/generate_Ri_uniform_sorted_shift_mu.cpp",
+      "destination": "single_disease/simulation/uniform/generate_Ri_uniform_sorted_shift_mu.cpp",
+      "source_sha256": "59f1c219bc9f3a1c819d07f3503de66cd5c71b0312e6db5d8dfe0c866495ce0a",
+      "operation": "copy",
+      "sha256": "59f1c219bc9f3a1c819d07f3503de66cd5c71b0312e6db5d8dfe0c866495ce0a",
+      "bytes": 7139
+    },
+    {
+      "source": "单疾病/code/均匀分布/SIS-space.cpp",
+      "destination": "single_disease/simulation/uniform/SIS-space.cpp",
+      "source_sha256": "40919faeea4c6bb86a53c2af8ce4f988555d0334a9f246a2895e1e1237d75119",
+      "operation": "copy",
+      "sha256": "40919faeea4c6bb86a53c2af8ce4f988555d0334a9f246a2895e1e1237d75119",
+      "bytes": 40221
+    },
+    {
+      "source": "单疾病/code/均匀分布/SIS.cpp",
+      "destination": "single_disease/simulation/uniform/SIS.cpp",
+      "source_sha256": "46b1d574e79b0d5fef2ce82920b11fa68d4d8c2723514eb6e5211218a290953f",
+      "operation": "copy",
+      "sha256": "46b1d574e79b0d5fef2ce82920b11fa68d4d8c2723514eb6e5211218a290953f",
+      "bytes": 41334
+    },
+    {
+      "source": "单疾病/code/均匀分布/均匀分布.md",
+      "destination": "single_disease/simulation/uniform/均匀分布.md",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "operation": "copy",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "单疾病/code/多尺度验证/L-1lattice.cpp",
+      "destination": "single_disease/simulation/finite_size/L-1lattice.cpp",
+      "source_sha256": "295b2668984d0e0e5aa89cb3de7cda5574fb5718614a69c193f31c86dc98deaa",
+      "operation": "copy",
+      "sha256": "295b2668984d0e0e5aa89cb3de7cda5574fb5718614a69c193f31c86dc98deaa",
+      "bytes": 41170
+    },
+    {
+      "source": "单疾病/code/正态分布/mu-1.cpp",
+      "destination": "single_disease/simulation/normal/mu-1.cpp",
+      "source_sha256": "a6bc72d367a17f68a541413a447295f892f404e061275601839fdbcb3c2fe9c9",
+      "operation": "copy",
+      "sha256": "a6bc72d367a17f68a541413a447295f892f404e061275601839fdbcb3c2fe9c9",
+      "bytes": 14772
+    },
+    {
+      "source": "单疾病/code/正态分布/mu.cpp",
+      "destination": "single_disease/simulation/normal/mu.cpp",
+      "source_sha256": "1893dc71ec3e2154010a56181d92079f03abd8df1177f74ce7460b9784e0f4a5",
+      "operation": "copy",
+      "sha256": "1893dc71ec3e2154010a56181d92079f03abd8df1177f74ce7460b9784e0f4a5",
+      "bytes": 7319
+    },
+    {
+      "source": "单疾病/code/正态分布/SIS-space.cpp",
+      "destination": "single_disease/simulation/normal/SIS-space.cpp",
+      "source_sha256": "6db08685ed15559169f3059b24ad8f1d3ea6227ffb820cb771da0aec25bc5af3",
+      "operation": "copy",
+      "sha256": "6db08685ed15559169f3059b24ad8f1d3ea6227ffb820cb771da0aec25bc5af3",
+      "bytes": 29826
+    },
+    {
+      "source": "单疾病/code/正态分布/SIS.cpp",
+      "destination": "single_disease/simulation/normal/SIS.cpp",
+      "source_sha256": "41b15322e56e8034db8dc9e0294ee698f304fa7202d0a38a009cb0bdc5c8b7fc",
+      "operation": "copy",
+      "sha256": "41b15322e56e8034db8dc9e0294ee698f304fa7202d0a38a009cb0bdc5c8b7fc",
+      "bytes": 34900
+    },
+    {
+      "source": "单疾病/code/正态分布/正态分布.md",
+      "destination": "single_disease/simulation/normal/正态分布.md",
+      "source_sha256": "7e8732a3885c3140d4ebf1512657a7640bc8d9b92f7cdf33bcbf535b6b24b9ce",
+      "operation": "copy",
+      "sha256": "7e8732a3885c3140d4ebf1512657a7640bc8d9b92f7cdf33bcbf535b6b24b9ce",
+      "bytes": 1380
+    },
+    {
+      "source": "covid-19/俄罗斯/02_俄罗斯联邦主体RSVI人口加权标准差热力图_简洁版_固定色标0.3_0.9_1.5_独立文件夹版.py",
+      "destination": "covid19/russia/code/plotting/plot_russia_map.py",
+      "source_sha256": "8a6fa661c14b19590db0ecb489bf2aff2cf41d32796622143e15fd6b0aed5d8c",
+      "operation": "copy",
+      "sha256": "93d82e1fd275949720eebd333364885b4334ac1e7dec69c907af01c4fabcc00b",
+      "bytes": 61320
+    },
+    {
+      "source": "covid-19/俄罗斯/03_俄罗斯2022年初疫情波_RSVI均值五分组_主体等权综合分析.py",
+      "destination": "covid19/russia/code/analysis/analyze_russia_wave.py",
+      "source_sha256": "a1b018683742e19ccbb446e8636bb2fff07241c1c8b28ffa3b18803e592eed5d",
+      "operation": "copy",
+      "sha256": "db3d2e791d2711700d81bcc2910d9643c9d7a2e14f1e345b1d60fe670466df6d",
+      "bytes": 63724
+    },
+    {
+      "source": "covid-19/俄罗斯/05_俄罗斯RSVI异质性_ABCD_四图共识极端固定标签_散点180_Y轴手动三刻度版.py",
+      "destination": "covid19/russia/code/plotting/plot_russia_scatter.py",
+      "source_sha256": "9b2910dae8c7d06dd7aadc19d1efee299c4988f44c9d5329f8e1b0b6fe703e4a",
+      "operation": "copy",
+      "sha256": "c5977cd067c857cf2b007703bd718162c9a213bf1d41e2269f6034e40747b2ca",
+      "bytes": 50051
+    },
+    {
+      "source": "covid-19/俄罗斯/俄罗斯联邦主体_RSVI异质性五分组日病例率曲线_3主刻度_病例线加粗版.py",
+      "destination": "covid19/russia/code/plotting/plot_russia_curves.py",
+      "source_sha256": "51ca771159275ec5d873f95f7c73be4bdcfc6cf75829a1eb1abc831f43ac83d9",
+      "operation": "copy",
+      "sha256": "f27ff0f194bb2d8c2374e3e96c5e5a41d39b18d5997d55e44ffe0710b2cf8ef3",
+      "bytes": 40952
+    },
+    {
+      "source": "covid-19/德国/01_德国GISD三分组周病例率折线图_美国病例图样式_蓝色系_仅全国三图_中文字体完整显示版.py",
+      "destination": "covid19/germany/code/plotting/plot_germany_weekly_curves.py",
+      "source_sha256": "722ca00d20ebbe77dcee19e96899a6b13614380c7cb8a95e4305d912ac3726a8",
+      "operation": "copy",
+      "sha256": "317d95447ad20eb625242ac0b43ad0e3e8f2ef8f46fe121170392ced48d6e2a3",
+      "bytes": 56389
+    },
+    {
+      "source": "covid-19/德国/01_德国NUTS2内部县级GISD标准差热力图_美俄统一样式_固定色标0_0.1_0.2_地图色标分离版.py",
+      "destination": "covid19/germany/code/plotting/plot_germany_map.py",
+      "source_sha256": "1d31108c5edc5714f41fb7e56c1c7c4142794e120afcc94294e1a8c485aeb0b4",
+      "operation": "copy",
+      "sha256": "81639f4d6099295dca0de72ea8e545d8bcc493874d7524fd5150930b64e7314e",
+      "bytes": 34253
+    },
+    {
+      "source": "covid-19/德国/01_德国数据统一预处理_最终修正版V2.py",
+      "destination": "covid19/germany/code/preprocessing/preprocess_germany_data.py",
+      "source_sha256": "fb600ea478fcac949710255c8e51a6fc8825d992d031901e98ee1751de67872c",
+      "operation": "copy",
+      "sha256": "8f327a95961ac7557ab1df405923cce677fc4810d307e7c7e2011b501484d646",
+      "bytes": 80141
+    },
+    {
+      "source": "covid-19/德国/8_德国NUTS2_GISD标准差_ABCD_单图标签去DE版.py",
+      "destination": "covid19/germany/code/plotting/plot_germany_scatter.py",
+      "source_sha256": "97bbde79db782d127147506f9ccf353a27bd11704d3ac7055ca77781bbdfa7e7",
+      "operation": "copy",
+      "sha256": "74d45ac671cfacba2f4d993c1dd543f9ad7b201233b8ff2471478a26cf6fbbb2",
+      "bytes": 129952
+    },
+    {
+      "source": "covid-19/美国/数据/合并表/merge_csv.py",
+      "destination": "covid19/usa/code/preprocessing/merge_usa_county_data.py",
+      "source_sha256": "fc081dd8b09f6692acb61e7559b4079416b5b373a154ad8efcd466f020ce283d",
+      "operation": "copy",
+      "sha256": "8b58d4faaf50b1fa9cd375fe673ef35a7d7538f31e092f5a8b361d5b36c86cec",
+      "bytes": 20116
+    },
+    {
+      "source": "covid-19/美国/数据/预处理数据/COVID-19.py",
+      "destination": "covid19/usa/code/preprocessing/preprocess_usa_weekly_cases.py",
+      "source_sha256": "83d2aa920aa915afa11c9945ae44d96d342c415514e41c0b2393e8a88cd9c03a",
+      "operation": "copy",
+      "sha256": "61d12af41366a46c95f5794bd6a996270e713818a1ee212a247f511ccf7f154e",
+      "bytes": 15939
+    },
+    {
+      "source": "covid-19/美国/数据/预处理数据/network.py",
+      "destination": "covid19/usa/code/preprocessing/preprocess_usa_boundaries.py",
+      "source_sha256": "79f678d73896b91d3e31ec500b78267e79f1907a66029742a5653fdaf4cefbe7",
+      "operation": "copy",
+      "sha256": "939dd72d7d6610ba242998aab8c98da0053be459810636ba9f69b0554a22dd16",
+      "bytes": 11129
+    },
+    {
+      "source": "covid-19/美国/数据/预处理数据/population.py",
+      "destination": "covid19/usa/code/preprocessing/preprocess_usa_population.py",
+      "source_sha256": "ab1ddebd88f6ac8506fc1a3bb34c98cfa6faa03bd7b30e762764fc450b84239e",
+      "operation": "copy",
+      "sha256": "8f561ca1fca833d54e42cd4b3bb72e34855baee29a8717038028d2d2ec2663ff",
+      "bytes": 9722
+    },
+    {
+      "source": "covid-19/美国/数据/预处理数据/SVI.py",
+      "destination": "covid19/usa/code/preprocessing/preprocess_usa_svi.py",
+      "source_sha256": "bcd8b2d885e8d389d3c1247e6f07bc51d58fb66aacda0c2ee7edb24aeb876b54",
+      "operation": "copy",
+      "sha256": "8cd7f1dad8f52af30c17fa02941614a26e8b5e211e5d1eb20ea711ef7151bd17",
+      "bytes": 12018
+    },
+    {
+      "source": "covid-19/美国/plot/地图/美国州级图_VA与KY县级图_地图与色标分离_Adobe安全版.py",
+      "destination": "covid19/usa/code/plotting/plot_usa_maps.py",
+      "source_sha256": "d94f8ea7da64d1d611b96b615444f242350542c21d8dcae16e7f187cd75202c2",
+      "operation": "copy",
+      "sha256": "8e8432f554c4360020fff3b1656fee00ce8e090c87a02aa498a63cea0aaede08",
+      "bytes": 38984
+    },
+    {
+      "source": "covid-19/美国/plot/拟合线/01_BC双图版_州名单统一_BC窗口0到27天.py",
+      "destination": "covid19/usa/code/analysis/calculate_usa_stage_rates.py",
+      "source_sha256": "2839767ddd7f8fb98244b39d273b922e1a3bf9d775d0d479cf2b8a23fa4312d2",
+      "operation": "copy",
+      "sha256": "cb58f22b0f56a9563b88f5e33697484e54f3ff7a928a5faf3e405fe71dd77dc2",
+      "bytes": 35867
+    },
+    {
+      "source": "covid-19/美国/plot/拟合线/02_县级疫情异质性版_州名单统一.py",
+      "destination": "covid19/usa/code/analysis/calculate_usa_county_heterogeneity.py",
+      "source_sha256": "ccd0f30d6c3698edf6c71deaac4642cb85a6bbdee7ab515a1327358342d8f580",
+      "operation": "copy",
+      "sha256": "f6305d29bd9cc438aeb62cf7099c4b68efb35999b4cc2bbbfc1f9c6f5ac233a6",
+      "bytes": 68715
+    },
+    {
+      "source": "covid-19/美国/plot/拟合线/03_播种校正双图版_州名单统一.py",
+      "destination": "covid19/usa/code/analysis/calculate_usa_onset_delay.py",
+      "source_sha256": "8b2b73a3e884a593444eedfacf1caa252c2b77448a2841327d57de66888f017c",
+      "operation": "copy",
+      "sha256": "aea4e1816ad2b4cab614559d376d3283ed7778c3b713577ac7a1a18f17a2e9fd",
+      "bytes": 36344
+    },
+    {
+      "source": "covid-19/美国/plot/拟合线/04_州级播种峰值版_州名单统一_不筛选峰后终点.py",
+      "destination": "covid19/usa/code/analysis/calculate_usa_seed_peak.py",
+      "source_sha256": "0523d851cb03b7d66902e636e4a58959592b3fc14e1d691d2fff77db0496e362",
+      "operation": "copy",
+      "sha256": "e9fdf6f807ee6d7ff7b622c1a4a1c319765c64ff71312b31ab2955c7d279214c",
+      "bytes": 45785
+    },
+    {
+      "source": "covid-19/美国/plot/拟合线/12图_保留24图_新增县级暴发至峰值四图_28图版_Y轴可调.py",
+      "destination": "covid19/usa/code/plotting/plot_usa_scatter.py",
+      "source_sha256": "f80c187db14861b7cbe6dff81eeecccde0f63842dbda3c658efe45d690f0bc9c",
+      "operation": "copy",
+      "sha256": "708c447372a2b0b0baa715d287e8834ed90c5cfe69b1e946b6758e9288e016ff",
+      "bytes": 47751
+    },
+    {
+      "source": "covid-19/美国/plot/拟合线/svi_unified_state_cohort.py",
+      "destination": "covid19/usa/code/analysis/svi_unified_state_cohort.py",
+      "source_sha256": "a43853a74fe4423141741b267f4f953118d860dcad26139b0f80cbbeb0864305",
+      "operation": "copy",
+      "sha256": "5101d11a689277e85aac77b4d6614889938c09c7f5765149c9830ff2311cccac",
+      "bytes": 15126
+    },
+    {
+      "source": "covid-19/美国/plot/拟合线/SVI_均值与标准差12图_整合输出_方案A_12图Y轴参数可调_去标签_拟合线增强版.py",
+      "destination": "covid19/usa/code/analysis/usa_scatter_base.py",
+      "source_sha256": "fc4fe547cdcc18117d3a79fe81492e1b088f3d4af0aa49d1e9ff65a192b9d0cd",
+      "operation": "copy",
+      "sha256": "85ad1891eb594b14cf4f36adb8cb9348da49040c212baa3e69203452b73e8876",
+      "bytes": 69682
+    },
+    {
+      "source": "covid-19/美国/plot/拟合线/均值-标准差对比图_原始日数据独立版.py",
+      "destination": "covid19/usa/code/plotting/plot_usa_response_surfaces.py",
+      "source_sha256": "c0b2853773fee82286470376557cf309de8a92181e40d5bbde974087c577754d",
+      "operation": "copy",
+      "sha256": "d903b376b21059f83ca4839de16f7b1f6fac276e81de380b1b06c9963456e8ac",
+      "bytes": 127202
+    },
+    {
+      "source": "covid-19/美国/plot/病例曲线/全国与Kentucky_SVI_TOTAL五分组周病例率曲线_蓝色系_节点增强保留小刻度版.py",
+      "destination": "covid19/usa/code/plotting/plot_usa_weekly_curves.py",
+      "source_sha256": "9ff94583657f8e41fda5cb72c14997c7c188499a40cd759c7967d824e4b10ac0",
+      "operation": "copy",
+      "sha256": "b42aaba705251f34162bf9fc3bceaac1d90451f8827346ea5ffe555271c9a7d6",
+      "bytes": 44505
+    },
+    {
+      "source": "covid-19/俄罗斯/原数据/00_快速搜索原数据中的市政面积参数.py",
+      "destination": "covid19/russia/code/preprocessing/diagnostics/search_russia_area_fast.py",
+      "source_sha256": "e880afadfe58de299dd6b2558916b6088094a7260adeeb0a0e0fc959ff88aa1e",
+      "operation": "copy",
+      "sha256": "2ef8143c0e54def94a960b70c0901441b014e03434c78b0f3008572bb2d283db",
+      "bytes": 17343
+    },
+    {
+      "source": "covid-19/俄罗斯/原数据/00_搜索原数据中的市政面积参数.py",
+      "destination": "covid19/russia/code/preprocessing/diagnostics/search_russia_area.py",
+      "source_sha256": "6a1e2f918ffce7f0f60560537bb88bdd52e846db1e9d5feb2bcde2f23e6972ce",
+      "operation": "copy",
+      "sha256": "b021855101732f058a55baf12805b9498d89c68b3ce839614db03191a9d7cdc7",
+      "bytes": 38064
+    },
+    {
+      "source": "covid-19/俄罗斯/原数据/清洗数据.py",
+      "destination": "covid19/russia/code/preprocessing/diagnostics/inspect_russia_cases.py",
+      "source_sha256": "fcf83336f2ad46d898da0edbeb544dfe968c6d9c207c29ba0da671f03444d0d7",
+      "operation": "copy",
+      "sha256": "6f052aee46c10f02b2ba3d18b7876a8ba94fcc311be95725e2c86ed34894e83e",
+      "bytes": 15945
+    },
+    {
+      "source": "covid-19/俄罗斯/预处理数据/00_生成第31与32类指标目录.py",
+      "destination": "covid19/russia/code/preprocessing/catalog_russia_indicators.py",
+      "source_sha256": "64b75a95e26c968a89a92570a1665f497f555d547edf69f1431ef1a6a7098869",
+      "operation": "copy",
+      "sha256": "66c35c491be7457066337d97a834edd28578eff44f6fee6427c418da62d0e778",
+      "bytes": 10798
+    },
+    {
+      "source": "covid-19/俄罗斯/预处理数据/01_清洗俄罗斯COVID19日数据(1).py",
+      "destination": "covid19/russia/code/preprocessing/preprocess_russia_cases.py",
+      "source_sha256": "8cd8778d531a61f3e01cdee20bd42b11298c5e8a7a4834469bca7d574501e421",
+      "operation": "copy",
+      "sha256": "f586872d81f74452cdd144fd40036548c265756e5a9d264572cef83d21b05f8a",
+      "bytes": 9261
+    },
+    {
+      "source": "covid-19/俄罗斯/预处理数据/02_清洗俄罗斯2019人口_归属修正版.py",
+      "destination": "covid19/russia/code/preprocessing/preprocess_russia_population.py",
+      "source_sha256": "c35d911a27704901a74e51232c32cdeed188cf08a9454e126ae41510ab86f300",
+      "operation": "copy",
+      "sha256": "eef1f00e29f6b8ef6e1b11339c34273965859932e4886d5fc3097ee94174e05a",
+      "bytes": 18353
+    },
+    {
+      "source": "covid-19/俄罗斯/预处理数据/03_构建俄罗斯RSVI2018并合并人口_匹配与覆盖率修正版.py",
+      "destination": "covid19/russia/code/preprocessing/preprocess_russia_rsvi_coverage.py",
+      "source_sha256": "10b736bca61a6fb32773b2684076215cfab9f92ebcaa7e9af350f1dc874ae78e",
+      "operation": "copy",
+      "sha256": "972bb4c93ebfd7ad9f6e2c76d0e01d325ed420a04e653f0824a36b6886a07b6f",
+      "bytes": 54422
+    },
+    {
+      "source": "covid-19/俄罗斯/预处理数据/03_构建俄罗斯RSVI2018并合并人口_字段诊断修正版.py",
+      "destination": "covid19/russia/code/preprocessing/preprocess_russia_rsvi_diagnostic.py",
+      "source_sha256": "cba649d3b4d03bfab9d35abb6eb2971d3efb3685ee1e66ded897b1b2b9a23258",
+      "operation": "copy",
+      "sha256": "7d5b3db8415fe6825a3062df5d0f7fcb3e0fe572214cc49a92adb6ef17e450b1",
+      "bytes": 38731
+    },
+    {
+      "source": "covid-19/俄罗斯/预处理数据/03_构建俄罗斯RSVI2018并合并人口_快速筛选版.py",
+      "destination": "covid19/russia/code/preprocessing/preprocess_russia_rsvi_screening.py",
+      "source_sha256": "74ea8fb5cfea06c5f7ba322212a7b60afcb75752e975114bac5043e474d0e883",
+      "operation": "copy",
+      "sha256": "ed150b7c2811e16b7d2bb51d65d394d2271944c791f928f08a11b489153efb87",
+      "bytes": 44347
+    },
+    {
+      "source": "covid-19/俄罗斯/预处理数据/03_构建俄罗斯RSVI2018并合并人口_精确指标版.py",
+      "destination": "covid19/russia/code/preprocessing/preprocess_russia_rsvi_exact.py",
+      "source_sha256": "e2e068083501b5ab39ba0ed06beea9c579f936206b1c9e5f8ba9a74f8f985a91",
+      "operation": "copy",
+      "sha256": "676992f7db58b6c6f31596145c62ec250b1223999dafd0edfc8e54bbe56927e9",
+      "bytes": 49554
+    }
+  ],
+  "path_adapted_scripts": [
+    "covid19/usa/code/analysis/calculate_usa_stage_rates.py",
+    "covid19/usa/code/analysis/calculate_usa_county_heterogeneity.py",
+    "covid19/usa/code/analysis/calculate_usa_onset_delay.py",
+    "covid19/usa/code/analysis/calculate_usa_seed_peak.py",
+    "covid19/usa/code/analysis/svi_unified_state_cohort.py",
+    "covid19/usa/code/analysis/usa_scatter_base.py",
+    "covid19/usa/code/plotting/plot_usa_scatter.py",
+    "covid19/usa/code/plotting/plot_usa_weekly_curves.py",
+    "covid19/usa/code/plotting/plot_usa_response_surfaces.py",
+    "covid19/usa/code/plotting/plot_usa_maps.py",
+    "covid19/usa/code/preprocessing/preprocess_usa_weekly_cases.py",
+    "covid19/usa/code/preprocessing/merge_usa_county_data.py",
+    "covid19/usa/code/preprocessing/preprocess_usa_boundaries.py",
+    "covid19/usa/code/preprocessing/preprocess_usa_population.py",
+    "covid19/usa/code/preprocessing/preprocess_usa_svi.py",
+    "covid19/russia/code/analysis/analyze_russia_wave.py",
+    "covid19/russia/code/plotting/plot_russia_map.py",
+    "covid19/russia/code/plotting/plot_russia_scatter.py",
+    "covid19/russia/code/plotting/plot_russia_curves.py",
+    "covid19/russia/code/preprocessing/catalog_russia_indicators.py",
+    "covid19/russia/code/preprocessing/preprocess_russia_cases.py",
+    "covid19/russia/code/preprocessing/preprocess_russia_population.py",
+    "covid19/russia/code/preprocessing/preprocess_russia_rsvi_coverage.py",
+    "covid19/russia/code/preprocessing/preprocess_russia_rsvi_diagnostic.py",
+    "covid19/russia/code/preprocessing/preprocess_russia_rsvi_screening.py",
+    "covid19/russia/code/preprocessing/preprocess_russia_rsvi_exact.py",
+    "covid19/russia/code/preprocessing/diagnostics/search_russia_area_fast.py",
+    "covid19/russia/code/preprocessing/diagnostics/search_russia_area.py",
+    "covid19/russia/code/preprocessing/diagnostics/inspect_russia_cases.py",
+    "covid19/germany/code/plotting/plot_germany_weekly_curves.py",
+    "covid19/germany/code/plotting/plot_germany_map.py",
+    "covid19/germany/code/plotting/plot_germany_scatter.py",
+    "covid19/germany/code/preprocessing/preprocess_germany_data.py",
+    "single_disease/plotting/finite_size/μc-ρ.py",
+    "single_disease/plotting/normal/k.py",
+    "single_disease/plotting/normal/Ri-5-简.py",
+    "single_disease/plotting/normal/ρ-R.py",
+    "single_disease/plotting/normal/ρ-μ.py",
+    "single_disease/plotting/normal/σ-R.py",
+    "single_disease/plotting/normal/σ-μ.py",
+    "two_disease/lattice/plotting/corr_lattice_dual_y_xi4_PRL_Nature_manual_ticks_full_frame.py",
+    "two_disease/lattice/plotting/ext-stable_uniform_colors_output_folder_same_level.py",
+    "two_disease/lattice/plotting/lattice-xi_PRL_fig13_newcolors_bottomleftticks.py",
+    "two_disease/lattice/plotting/lattice_xi4_local_core_cluster_six_figures_PRL_bold_for_2x4.py",
+    "two_disease/lattice/plotting/two-R_PRL_axis_custom_xi1_endpoint_fixed.py",
+    "two_disease/lattice/plotting/三分类-三分支.py",
+    "two_disease/er/plotting/corr_lattice_dual_y_xi4_PRL_Nature_manual_ticks_full_frame.py",
+    "two_disease/er/plotting/ER-xi_PRL_fig13_newcolors_bottomleftticks.py",
+    "two_disease/er/plotting/ER_xi4_local_core_radius3_cluster_six_figures_PRL_pair_shared_xaxis_bold_for_2x4.py",
+    "two_disease/er/plotting/ext-stable_ER_uniform_colors_three_ticks_samelevel_output.py",
+    "two_disease/er/plotting/two-R_PRL_axis_custom_xi1_endpoint_fixed.py"
+  ],
+  "covid_script_renames": {
+    "network.py": "preprocess_usa_boundaries.py",
+    "population.py": "preprocess_usa_population.py",
+    "SVI.py": "preprocess_usa_svi.py",
+    "COVID-19.py": "preprocess_usa_weekly_cases.py",
+    "merge_csv.py": "merge_usa_county_data.py",
+    "01_BC双图版_州名单统一_BC窗口0到27天.py": "calculate_usa_stage_rates.py",
+    "02_县级疫情异质性版_州名单统一.py": "calculate_usa_county_heterogeneity.py",
+    "03_播种校正双图版_州名单统一.py": "calculate_usa_onset_delay.py",
+    "04_州级播种峰值版_州名单统一_不筛选峰后终点.py": "calculate_usa_seed_peak.py",
+    "SVI_均值与标准差12图_整合输出_方案A_12图Y轴参数可调_去标签_拟合线增强版.py": "usa_scatter_base.py",
+    "12图_保留24图_新增县级暴发至峰值四图_28图版_Y轴可调.py": "plot_usa_scatter.py",
+    "均值-标准差对比图_原始日数据独立版.py": "plot_usa_response_surfaces.py",
+    "美国州级图_VA与KY县级图_地图与色标分离_Adobe安全版.py": "plot_usa_maps.py",
+    "全国与Kentucky_SVI_TOTAL五分组周病例率曲线_蓝色系_节点增强保留小刻度版.py": "plot_usa_weekly_curves.py",
+    "01_德国数据统一预处理_最终修正版V2.py": "preprocess_germany_data.py",
+    "01_德国GISD三分组周病例率折线图_美国病例图样式_蓝色系_仅全国三图_中文字体完整显示版.py": "plot_germany_weekly_curves.py",
+    "01_德国NUTS2内部县级GISD标准差热力图_美俄统一样式_固定色标0_0.1_0.2_地图色标分离版.py": "plot_germany_map.py",
+    "8_德国NUTS2_GISD标准差_ABCD_单图标签去DE版.py": "plot_germany_scatter.py",
+    "00_生成第31与32类指标目录.py": "catalog_russia_indicators.py",
+    "01_清洗俄罗斯COVID19日数据(1).py": "preprocess_russia_cases.py",
+    "02_清洗俄罗斯2019人口_归属修正版.py": "preprocess_russia_population.py",
+    "03_构建俄罗斯RSVI2018并合并人口_精确指标版.py": "preprocess_russia_rsvi_exact.py",
+    "03_构建俄罗斯RSVI2018并合并人口_快速筛选版.py": "preprocess_russia_rsvi_screening.py",
+    "03_构建俄罗斯RSVI2018并合并人口_匹配与覆盖率修正版.py": "preprocess_russia_rsvi_coverage.py",
+    "03_构建俄罗斯RSVI2018并合并人口_字段诊断修正版.py": "preprocess_russia_rsvi_diagnostic.py",
+    "00_快速搜索原数据中的市政面积参数.py": "search_russia_area_fast.py",
+    "00_搜索原数据中的市政面积参数.py": "search_russia_area.py",
+    "清洗数据.py": "inspect_russia_cases.py",
+    "03_俄罗斯2022年初疫情波_RSVI均值五分组_主体等权综合分析.py": "analyze_russia_wave.py",
+    "02_俄罗斯联邦主体RSVI人口加权标准差热力图_简洁版_固定色标0.3_0.9_1.5_独立文件夹版.py": "plot_russia_map.py",
+    "05_俄罗斯RSVI异质性_ABCD_四图共识极端固定标签_散点180_Y轴手动三刻度版.py": "plot_russia_scatter.py",
+    "俄罗斯联邦主体_RSVI异质性五分组日病例率曲线_3主刻度_病例线加粗版.py": "plot_russia_curves.py"
+  },
+  "validation": {
+    "python_syntax_files": 60,
+    "source_code_files_preserved": 79,
+    "english_directories": true,
+    "simulation_compiled_or_run": false,
+    "full_epidemic_pipeline_run": false,
+    "original_zip_member_bytes_verified": true,
+    "numeric_scalar_assignments_preserved": true,
+    "lossless_data_archives_verified": 11
+  },
+  "compression_manifest": "COMPRESSION_MANIFEST.json"
+}

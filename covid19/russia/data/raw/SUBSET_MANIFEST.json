@@ -1,0 +1,23 @@
+[
+  {
+    "archive": "data_section31_112_v20250918.zip",
+    "member": "data_Y48112014_parts/data_Y48112014_year2018_112_v20250918.csv",
+    "original_size": 446973586,
+    "original_crc32": "f168f628",
+    "sha256": "958a05699fd9096cf25aec7d9cbd13622b63df87e2d510ccc6f1ce674f69ab8c"
+  },
+  {
+    "archive": "data_section32_112_v20250918.zip",
+    "member": "data_Y48423005_parts/data_Y48423005_year2018_112_v20250918.csv",
+    "original_size": 103781089,
+    "original_crc32": "db80e268",
+    "sha256": "4ed6979ed325759dbe5755a7c7a8069f6cf99a0ba557f6a356f5b0d0d77703ba"
+  },
+  {
+    "archive": "data_section32_112_v20250918.zip",
+    "member": "data_Y48423007_parts/data_Y48423007_year2018_112_v20250918.csv",
+    "original_size": 140818494,
+    "original_crc32": "b45f9ccc",
+    "sha256": "2d2c5fe76b44226d21411da831228faceac3d2ffbce6d92e58e9d6a601d31ef0"
+  }
+]

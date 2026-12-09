@@ -1,0 +1,1322 @@
+from __future__ import annotations
+
+# Paths adapted for the public directory structure. Numerical settings are retained.
+from pathlib import Path as _BundlePath
+_COUNTRY_DIR = next(p for p in _BundlePath(__file__).resolve().parents
+                    if (p / "data").is_dir())
+
+
+from io import BytesIO
+from pathlib import Path
+import re
+import shutil
+import tempfile
+import unicodedata
+import zipfile
+
+import numpy as np
+import pandas as pd
+
+
+# ============================================================
+# 1. 路径和参数
+# ============================================================
+HERE = Path(__file__).resolve().parent
+
+
+def find_project_dir(start: Path) -> Path:
+    """
+    自动向上查找项目目录。
+    项目目录必须同时包含：
+        原数据/
+        预处理数据/
+    因此代码放在“日数据”或“预处理数据”中都可以运行。
+    """
+    candidates = [start, *start.parents]
+
+    for folder in candidates:
+        if (
+            (folder / "原数据").is_dir()
+            and (folder / "预处理数据").is_dir()
+        ):
+            return folder
+
+    checked = "\n".join(str(folder) for folder in candidates[:6])
+    raise FileNotFoundError(
+        "无法自动定位项目目录。\n"
+        "要求某一级目录同时包含‘原数据’和‘预处理数据’两个文件夹。\n"
+        f"已检查：\n{checked}"
+    )
+
+
+BASE_DIR = _COUNTRY_DIR
+RAW_DIR = _COUNTRY_DIR / "data/raw"
+OUT_DIR = _COUNTRY_DIR / "data/preprocessed"
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+print(f"项目目录：{BASE_DIR}")
+print(f"原数据目录：{RAW_DIR}")
+print(f"输出目录：{OUT_DIR}")
+CACHE_DIR = OUT_DIR / "_缓存"
+CACHE_DIR.mkdir(parents=True, exist_ok=True)
+
+TARGET_YEAR = 2018
+
+# 单个候选指标至少覆盖多少比例的市政单位
+MIN_INDICATOR_COVERAGE = 0.50
+
+# 每个市政单位至少有多少个主题，才计算最终RSVI
+MIN_THEMES = 3
+
+# 联邦主体至少有多少个有效市政单位，进入主分析
+MIN_MUNICIPALITIES_PER_REGION = 10
+
+# 有效市政单位人口覆盖率最低要求
+MIN_POPULATION_COVERAGE = 0.70
+
+# 首次运行后会保存缓存。原始ZIP变化时改为False重新提取。
+USE_CACHE = True
+
+SECTIONS = [6, 8, 12, 31, 32, 33, 34]
+
+MUNI_POP_FILE = OUT_DIR / "02_Russia_municipality_population2019.csv"
+REGION_POP_FILE = OUT_DIR / "02_Russia_federal_subject_population2019.csv"
+
+CACHE_FILE = CACHE_DIR / "Russia_RSVI_candidates_2018.csv.gz"
+MUNICIPAL_OUTPUT = OUT_DIR / "03_Russia_municipality_RSVI2018_population2019.csv"
+REGION_OUTPUT = OUT_DIR / "03_Russia_federal_subject_RSVI2018_population2019.csv"
+SELECTION_OUTPUT = OUT_DIR / "03_RSVI指标选择与覆盖率.csv"
+UNMATCHED_OUTPUT = OUT_DIR / "03_RSVI未匹配市政单位.csv"
+ZIP_DIAGNOSTIC_OUTPUT = OUT_DIR / "03_ZIP字段诊断.txt"
+
+
+# ============================================================
+# 2. 文本、数字和代码处理
+# ============================================================
+def norm(value) -> str:
+    text = "" if pd.isna(value) else str(value)
+    text = unicodedata.normalize("NFKC", text)
+    text = text.replace("ё", "е").replace("Ё", "Е").lower()
+    text = text.replace("\u00a0", " ")
+    text = re.sub(r"[^0-9a-zа-я%]+", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def parse_number(series: pd.Series) -> pd.Series:
+    return pd.to_numeric(
+        series.astype("string")
+        .str.replace("\u00a0", "", regex=False)
+        .str.replace(" ", "", regex=False)
+        .str.replace(",", ".", regex=False)
+        .str.replace(r"[^0-9eE+\-.]", "", regex=True),
+        errors="coerce",
+    )
+
+
+def clean_oktmo(value) -> str:
+    if pd.isna(value):
+        return ""
+    text = re.sub(r"\.0$", "", str(value).strip())
+    return re.sub(r"\D", "", text)
+
+
+def oktmo8(value) -> str:
+    digits = clean_oktmo(value)
+    return digits[:8] if len(digits) >= 8 else digits
+
+
+def clean_municipality_name(value) -> str:
+    text = norm(value)
+    # 去掉常见行政类型词，只保留名称核心，供缺少OKTMO时备用匹配
+    text = re.sub(
+        r"\b("
+        r"муниципальный район|муниципального района|городской округ|"
+        r"муниципальный округ|внутригородская территория|"
+        r"внутригородское муниципальное образование|город|г"
+        r")\b",
+        " ",
+        text,
+    )
+    return re.sub(r"\s+", " ", text).strip()
+
+
+# ============================================================
+# 3. 自动识别CSV字段
+# ============================================================
+ALIASES = {
+    "REGION_RU": [
+        "регион", "субъект рф", "субъект", "наименование субъекта",
+        "region", "region name", "region_name", "subject",
+    ],
+    "MUNICIPALITY_RU": [
+        "мо", "муниципальное образование", "наименование мо",
+        "название мо", "наименование муниципального образования",
+        "municipality", "municipality name", "municipality_name",
+        "mun name", "mun_name", "mo name", "mo_name",
+    ],
+    "OKTMO": [
+        "октмо", "код октмо", "код муниципального образования",
+        "oktmo", "oktmo code", "oktmo_code",
+    ],
+    "MUNICIPALITY_TYPE_RU": [
+        "тип мо", "вид мо", "тип муниципального образования",
+        "municipality type", "municipality_type", "mun type", "mun_type",
+    ],
+    "YEAR": [
+        "год", "год наблюдения", "год данных", "year",
+        "observation year", "observation_year", "data year", "data_year",
+    ],
+    "PERIOD": ["период", "период наблюдения", "period"],
+    "INDICATOR_RU": [
+        "показатель", "наименование показателя", "название показателя",
+        "indicator", "indicator name", "indicator_name",
+    ],
+    "UNIT_RU": [
+        "единица измерения", "ед изм", "единицы измерения",
+        "unit", "unit name", "unit_name",
+    ],
+    "VALUE": [
+        "значение", "значение показателя", "числовое значение",
+        "value", "indicator value", "indicator_value",
+    ],
+}
+
+
+def choose_column(columns, aliases):
+    best = None
+    best_score = -1
+    for column in columns:
+        nc = norm(column)
+        for alias in aliases:
+            na = norm(alias)
+            if nc == na:
+                score = 100
+            elif nc.startswith(na) or nc.endswith(na):
+                score = 80
+            elif na in nc:
+                score = 50
+            else:
+                score = -1
+            if score > best_score:
+                best = column
+                best_score = score
+    return best
+
+
+def detect_schema(columns):
+    return {
+        key: choose_column(columns, aliases)
+        for key, aliases in ALIASES.items()
+    }
+
+
+def detect_csv(stream):
+    attempts = [
+        ("utf-8-sig", ";"),
+        ("utf-8", ";"),
+        ("cp1251", ";"),
+        ("utf-8-sig", ","),
+        ("utf-8-sig", "\t"),
+    ]
+    last_error = None
+
+    for encoding, separator in attempts:
+        try:
+            stream.seek(0)
+            preview = pd.read_csv(
+                stream,
+                sep=separator,
+                encoding=encoding,
+                dtype=str,
+                nrows=80,
+                low_memory=False,
+            )
+            if len(preview.columns) >= 4:
+                return preview, encoding, separator
+        except Exception as exc:
+            last_error = exc
+
+    raise RuntimeError(f"无法识别CSV格式：{last_error}")
+
+
+
+DIAGNOSTIC_LINES = []
+
+
+def log_diagnostic(message):
+    message = str(message)
+    DIAGNOSTIC_LINES.append(message)
+    print(message)
+
+
+def save_diagnostic():
+    ZIP_DIAGNOSTIC_OUTPUT.write_text(
+        "\n".join(DIAGNOSTIC_LINES),
+        encoding="utf-8",
+    )
+
+
+def extract_year(series):
+    """兼容2018、2018年、2018.0等写法。"""
+    extracted = (
+        series.astype("string")
+        .str.extract(r"((?:19|20)\d{2})", expand=False)
+    )
+    return pd.to_numeric(extracted, errors="coerce")
+
+
+# ============================================================
+# 4. 仅提取可能用于RSVI或控制变量的指标
+# ============================================================
+SECTION_PATTERNS = {
+    6: r"площад|территор",
+    8: (
+        r"водопровод|водоснаб|канализац|водоотвед|"
+        r"отоплен|газоснаб|сетев.*газ|благоустро"
+    ),
+    12: r"субсид|социальн.*поддерж|льгот|получател|семь|граждан",
+    31: (
+        r"старше трудоспособ|моложе трудоспособ|65 лет|"
+        r"пожил|дети.*0.*15|дети.*0.*17"
+    ),
+    32: (
+        r"заработн.*плат|безработ|занят|"
+        r"численност.*работник|среднесписоч"
+    ),
+    33: (
+        r"врач|медицинск.*персонал|больничн.*коек|"
+        r"койк|амбулатор|поликлиник|медицинск.*организац"
+    ),
+    34: (
+        r"общеобразователь|школ|дошколь|"
+        r"детск.*сад|образовательн.*организац"
+    ),
+}
+
+
+def attributes_text(data, core_columns):
+    skip = r"источник|ссылк|обновлен|комментар|примечан|period|период"
+    extra_columns = [
+        col for col in data.columns
+        if col not in core_columns and not re.search(skip, norm(col))
+    ]
+
+    result = pd.Series("", index=data.index, dtype="string")
+    for col in extra_columns:
+        values = data[col].astype("string").fillna("").str.strip()
+        valid = values.ne("") & ~values.str.lower().isin(["nan", "none", "null"])
+        addition = norm(col) + "=" + values
+
+        first = valid & result.eq("")
+        later = valid & result.ne("")
+
+        result.loc[first] = addition.loc[first]
+        result.loc[later] = result.loc[later] + ";" + addition.loc[later]
+
+    return result
+
+
+def standardize_chunk(chunk, schema, section, member_name):
+    year_column = schema["YEAR"] or schema.get("PERIOD")
+    has_location = bool(
+        schema["OKTMO"] or schema["MUNICIPALITY_RU"]
+    )
+
+    if not year_column or not schema["VALUE"] or not has_location:
+        return pd.DataFrame()
+
+    year = extract_year(chunk[year_column])
+    data = chunk.loc[year.eq(TARGET_YEAR)].copy()
+    if data.empty:
+        return data
+
+    indicator_col = schema["INDICATOR_RU"]
+    if indicator_col:
+        indicators = data[indicator_col].astype("string")
+    else:
+        indicators = pd.Series(
+            Path(member_name).stem,
+            index=data.index,
+            dtype="string",
+        )
+
+    core_columns = [col for col in schema.values() if col]
+    attrs_preview = attributes_text(data, core_columns)
+
+    searchable_text = (
+        indicators.fillna("").astype("string")
+        + " "
+        + attrs_preview.astype("string")
+        + " "
+        + Path(member_name).stem
+    ).map(norm)
+
+    data = data[
+        searchable_text.str.contains(
+            SECTION_PATTERNS[section],
+            regex=True,
+            na=False,
+        )
+    ].copy()
+
+    if data.empty:
+        return data
+
+    indicators = indicators.loc[data.index]
+
+    result = pd.DataFrame(
+        {
+            "SECTION": section,
+            "YEAR": TARGET_YEAR,
+            "REGION_RU": (
+                data[schema["REGION_RU"]].astype("string").str.strip()
+                if schema["REGION_RU"] else ""
+            ),
+            "MUNICIPALITY_RU": (
+                data[schema["MUNICIPALITY_RU"]]
+                .astype("string")
+                .str.strip()
+                if schema["MUNICIPALITY_RU"] else ""
+            ),
+            "OKTMO": (
+                data[schema["OKTMO"]].astype("string").map(clean_oktmo)
+                if schema["OKTMO"] else ""
+            ),
+            "MUNICIPALITY_TYPE_RU": (
+                data[schema["MUNICIPALITY_TYPE_RU"]]
+                .astype("string")
+                .str.strip()
+                if schema["MUNICIPALITY_TYPE_RU"] else ""
+            ),
+            "INDICATOR_RU": indicators.astype("string").str.strip(),
+            "UNIT_RU": (
+                data[schema["UNIT_RU"]].astype("string").str.strip()
+                if schema["UNIT_RU"] else ""
+            ),
+            "VALUE": parse_number(data[schema["VALUE"]]),
+            "ATTRIBUTES": attributes_text(data, core_columns),
+        }
+    )
+
+    result["OKTMO8"] = result["OKTMO"].map(oktmo8)
+    result["MUNICIPALITY_NAME_KEY"] = (
+        result["MUNICIPALITY_RU"].map(clean_municipality_name)
+    )
+
+    return result[result["VALUE"].notna()].copy()
+
+
+def process_csv_stream(
+    stream,
+    section,
+    member_name,
+    archive_member_count,
+    write_state,
+):
+    preview, encoding, separator = detect_csv(stream)
+    schema = detect_schema(preview.columns)
+
+    if not any(
+        line.startswith(f"[第{section}类字段]")
+        for line in DIAGNOSTIC_LINES
+    ):
+        year_column = schema["YEAR"] or schema.get("PERIOD")
+        years_sample = []
+        if year_column:
+            years_sample = (
+                extract_year(preview[year_column])
+                .dropna()
+                .astype(int)
+                .drop_duplicates()
+                .tolist()[:10]
+            )
+
+        log_diagnostic(
+            f"[第{section}类字段] 文件={member_name}\n"
+            f"  编码={encoding!r}, 分隔符={separator!r}\n"
+            f"  原始字段={list(preview.columns)}\n"
+            f"  自动识别={schema}\n"
+            f"  年份示例={years_sample}"
+        )
+
+    stream.seek(0)
+    reader = pd.read_csv(
+        stream,
+        sep=separator,
+        encoding=encoding,
+        dtype=str,
+        chunksize=120000,
+        low_memory=False,
+    )
+
+    for chunk in reader:
+        standardized = standardize_chunk(
+            chunk,
+            schema,
+            section,
+            member_name,
+        )
+        if standardized.empty:
+            continue
+
+        standardized.to_csv(
+            CACHE_FILE,
+            mode="a" if write_state[0] else "w",
+            header=not write_state[0],
+            index=False,
+            encoding="utf-8",
+            compression="gzip",
+        )
+        write_state[0] = True
+
+
+def process_zip(zip_path, section, write_state):
+    print(f"处理第{section}类：{zip_path.name}")
+
+    with zipfile.ZipFile(zip_path) as archive:
+        members = [x for x in archive.infolist() if not x.is_dir()]
+        log_diagnostic(
+            f"[第{section}类ZIP] {zip_path.name}: "
+            f"文件数={len(members)}, "
+            f"示例={[x.filename for x in members[:5]]}"
+        )
+
+        csv_members = [
+            x for x in members if x.filename.lower().endswith(".csv")
+        ]
+        nested_zips = [
+            x for x in members if x.filename.lower().endswith(".zip")
+        ]
+
+        if not csv_members and not nested_zips:
+            log_diagnostic(
+                f"  第{section}类未找到CSV或嵌套ZIP；"
+                f"实际文件={[(x.filename, Path(x.filename).suffix) for x in members[:20]]}"
+            )
+
+        for info in csv_members:
+            # 不再依据文件名判断数据年份。
+            # 文件名中的 v20250918 是数据集版本日期，不是观测年份。
+            # 真实年份统一在读取CSV后通过 YEAR/год 字段筛选。
+            with archive.open(info) as file:
+                data = BytesIO(file.read())
+
+            try:
+                process_csv_stream(
+                    data,
+                    section,
+                    info.filename,
+                    len(csv_members),
+                    write_state,
+                )
+            except Exception as exc:
+                log_diagnostic(
+                    f"  跳过 {info.filename}："
+                    f"{type(exc).__name__}: {exc}"
+                )
+
+        # 部分31、32类压缩包内部仍包含ZIP
+        for info in nested_zips:
+            with tempfile.NamedTemporaryFile(
+                suffix=".zip",
+                delete=False,
+            ) as temp:
+                with archive.open(info) as source:
+                    shutil.copyfileobj(source, temp)
+                temp_path = Path(temp.name)
+
+            try:
+                process_zip(temp_path, section, write_state)
+            finally:
+                temp_path.unlink(missing_ok=True)
+
+
+def find_section_zip(section):
+    matches = sorted(
+        RAW_DIR.glob(f"data_section{section}_*.zip")
+    )
+    if not matches:
+        raise FileNotFoundError(
+            f"未找到第{section}类ZIP：{RAW_DIR}"
+        )
+    return matches[0]
+
+
+# ============================================================
+# 5. 提取候选数据
+# ============================================================
+if not MUNI_POP_FILE.exists() or not REGION_POP_FILE.exists():
+    raise FileNotFoundError(
+        "未找到代码2生成的人口表，请先运行：\n"
+        "02_清洗俄罗斯2019人口.py"
+    )
+
+if not (USE_CACHE and CACHE_FILE.exists()):
+    CACHE_FILE.unlink(missing_ok=True)
+    state = [False]
+
+    for section in SECTIONS:
+        process_zip(
+            find_section_zip(section),
+            section,
+            state,
+        )
+        save_diagnostic()
+
+    if not state[0]:
+        save_diagnostic()
+        raise RuntimeError(
+            "没有提取到任何2018年候选数据。\n"
+            f"请打开字段诊断文件：{ZIP_DIAGNOSTIC_OUTPUT}\n"
+            "该文件会列出真实CSV字段、自动识别结果和年份示例。"
+        )
+else:
+    print(f"使用已有缓存：{CACHE_FILE}")
+
+print("读取2018年候选指标……")
+candidate = pd.read_csv(
+    CACHE_FILE,
+    dtype={"OKTMO": "string", "OKTMO8": "string"},
+    low_memory=False,
+)
+
+for col in [
+    "REGION_RU",
+    "MUNICIPALITY_RU",
+    "MUNICIPALITY_TYPE_RU",
+    "INDICATOR_RU",
+    "UNIT_RU",
+    "ATTRIBUTES",
+]:
+    candidate[col] = (
+        candidate[col].astype("string").fillna("").str.strip()
+    )
+
+candidate["VALUE"] = pd.to_numeric(
+    candidate["VALUE"],
+    errors="coerce",
+)
+candidate["OKTMO8"] = (
+    candidate["OKTMO8"].astype("string").fillna("").map(oktmo8)
+)
+candidate = candidate[candidate["VALUE"].notna()].copy()
+
+
+# ============================================================
+# 6. 读取2019人口，并匹配市政单位
+# ============================================================
+municipal_pop = pd.read_csv(
+    MUNI_POP_FILE,
+    dtype={"OKTMO8": "string", "TERRITORY_CODE": "string"},
+)
+region_pop = pd.read_csv(REGION_POP_FILE)
+
+municipal_pop["OKTMO8"] = (
+    municipal_pop["OKTMO8"].astype("string").map(oktmo8)
+)
+municipal_pop["MUNICIPALITY_NAME_KEY"] = (
+    municipal_pop["MUNICIPALITY_RU"]
+    .map(clean_municipality_name)
+)
+
+valid_codes = set(
+    municipal_pop.loc[
+        municipal_pop["OKTMO8"].str.len().eq(8),
+        "OKTMO8",
+    ]
+)
+
+# 首选OKTMO8匹配
+candidate["MATCH_KEY"] = np.where(
+    candidate["OKTMO8"].isin(valid_codes),
+    candidate["OKTMO8"],
+    "",
+)
+
+# 缺少可用OKTMO时，使用“地区俄文名 + 市政名称核心”备用匹配
+name_lookup = (
+    municipal_pop.assign(
+        NAME_JOIN_KEY=(
+            municipal_pop["REGION"]
+            + "|"
+            + municipal_pop["MUNICIPALITY_NAME_KEY"]
+        )
+    )
+    .drop_duplicates("NAME_JOIN_KEY")
+    .set_index("NAME_JOIN_KEY")["OKTMO8"]
+    .to_dict()
+)
+
+candidate["NAME_JOIN_KEY"] = (
+    candidate["REGION_RU"].map(norm)
+    + "|"
+    + candidate["MUNICIPALITY_NAME_KEY"]
+)
+
+# 仅在地区字段可直接对应困难时，名称备用匹配通常不会触发。
+# 因OKTMO是主要匹配依据，不进行模糊猜测。
+missing_code = candidate["MATCH_KEY"].eq("")
+candidate.loc[missing_code, "MATCH_KEY"] = (
+    candidate.loc[missing_code, "NAME_JOIN_KEY"]
+    .map(name_lookup)
+    .fillna("")
+)
+
+unmatched = candidate[candidate["MATCH_KEY"].eq("")][
+    [
+        "SECTION",
+        "REGION_RU",
+        "MUNICIPALITY_RU",
+        "OKTMO",
+        "INDICATOR_RU",
+    ]
+].drop_duplicates()
+
+unmatched.to_csv(
+    UNMATCHED_OUTPUT,
+    index=False,
+    encoding="utf-8-sig",
+)
+
+candidate = candidate[
+    candidate["MATCH_KEY"].isin(valid_codes)
+].copy()
+
+base = municipal_pop.rename(
+    columns={"OKTMO8": "MATCH_KEY"}
+).copy()
+
+if len(base) < 500:
+    raise RuntimeError(
+        f"人口表只有{len(base)}个上一级市政单位，可能提取错误。"
+    )
+
+
+# ============================================================
+# 7. 指标选择规则
+# direction:
+#   1  = 原值越高，脆弱性越高
+#  -1  = 原值越高，保护性越强
+# per_capita:
+#   True且原单位不是比例时，转为每万人
+# ============================================================
+RULES = [
+    (
+        "LOW_WAGE", "SOCIOECONOMIC", 32,
+        r"среднемесячн.*заработн.*плат|начисленн.*заработн.*плат",
+        r"задолж|фонд|темп|индекс",
+        -1, False,
+    ),
+    (
+        "UNEMPLOYMENT", "SOCIOECONOMIC", 32,
+        r"безработ",
+        r"пособ|ваканс",
+        1, True,
+    ),
+    (
+        "EMPLOYMENT", "SOCIOECONOMIC", 32,
+        r"среднесписоч.*работник|численност.*работник|занят.*населен",
+        r"безработ",
+        -1, True,
+    ),
+    (
+        "SOCIAL_SUPPORT", "SOCIOECONOMIC", 12,
+        r"получател.*субсид|семь.*субсид|граждан.*льгот|социальн.*поддерж",
+        r"объем|сумм|руб",
+        1, True,
+    ),
+    (
+        "ELDERLY", "DEMOGRAPHIC", 31,
+        r"старше трудоспособ|65 лет и старше|пожил",
+        r"доля мужчин|доля женщин",
+        1, True,
+    ),
+    (
+        "CHILDREN", "DEMOGRAPHIC", 31,
+        r"моложе трудоспособ|дети.*0.*15|дети.*0.*17",
+        r"доля мужчин|доля женщин",
+        1, True,
+    ),
+    (
+        "WATER", "INFRASTRUCTURE", 8,
+        r"водопровод|централизован.*водоснаб",
+        r"авари|протяженн|потер|нужд",
+        -1, True,
+    ),
+    (
+        "SEWER", "INFRASTRUCTURE", 8,
+        r"канализац|водоотвед",
+        r"авари|протяженн|сточн",
+        -1, True,
+    ),
+    (
+        "HEATING", "INFRASTRUCTURE", 8,
+        r"отоплен",
+        r"котельн|авари|протяженн",
+        -1, True,
+    ),
+    (
+        "GAS", "INFRASTRUCTURE", 8,
+        r"газоснаб|сетев.*газ",
+        r"протяженн|потреблен",
+        -1, True,
+    ),
+    (
+        "DOCTORS", "HEALTH", 33,
+        r"численност.*врач|врачей",
+        r"посещен|ваканс",
+        -1, True,
+    ),
+    (
+        "MEDICAL_STAFF", "HEALTH", 33,
+        r"средн.*медицинск.*персонал|медицинск.*персонал",
+        r"врач",
+        -1, True,
+    ),
+    (
+        "BEDS", "HEALTH", 33,
+        r"больничн.*коек|число.*коек|койк",
+        r"дней|оборот",
+        -1, True,
+    ),
+    (
+        "OUTPATIENT", "HEALTH", 33,
+        r"амбулатор|поликлиник|мощност.*посещен",
+        r"фактическ.*посещ",
+        -1, True,
+    ),
+    (
+        "SCHOOLS", "EDUCATION", 34,
+        r"общеобразовательн.*организац|число.*школ",
+        r"учащ|выпуск|учител",
+        -1, True,
+    ),
+    (
+        "PRESCHOOL", "EDUCATION", 34,
+        r"дошкольн.*организац|детск.*сад",
+        r"воспитан|очеред",
+        -1, True,
+    ),
+]
+
+
+def unit_is_rate(unit_text):
+    text = norm(unit_text)
+    return bool(
+        re.search(
+            r"%|процент|доля|на 1000|на 10 000|на 10000|"
+            r"на душу|на одного|руб.*чел",
+            text,
+        )
+    )
+
+
+def robust_z(series):
+    values = pd.to_numeric(series, errors="coerce")
+    q01, q99 = values.quantile([0.01, 0.99])
+    values = values.clip(q01, q99)
+
+    median = values.median()
+    mad = (values - median).abs().median()
+
+    if pd.notna(mad) and mad > 0:
+        return (values - median) / (1.4826 * mad)
+
+    standard_deviation = values.std(ddof=1)
+    if pd.notna(standard_deviation) and standard_deviation > 0:
+        return (values - values.mean()) / standard_deviation
+
+    return values * np.nan
+
+
+def select_best_variable(rows, include_pattern, exclude_pattern):
+    text = (
+        rows["INDICATOR_RU"]
+        + " "
+        + rows["ATTRIBUTES"]
+        + " "
+        + rows["UNIT_RU"]
+    ).map(norm)
+
+    selected = rows[
+        text.str.contains(include_pattern, regex=True, na=False)
+    ].copy()
+
+    if exclude_pattern:
+        selected = selected[
+            ~text.loc[selected.index].str.contains(
+                exclude_pattern,
+                regex=True,
+                na=False,
+            )
+        ]
+
+    if selected.empty:
+        return None, None
+
+    selected["VARIABLE_KEY"] = (
+        selected["INDICATOR_RU"]
+        + "||"
+        + selected["UNIT_RU"]
+        + "||"
+        + selected["ATTRIBUTES"]
+    )
+
+    ranking = (
+        selected.groupby("VARIABLE_KEY", as_index=False)
+        .agg(
+            N_MUNICIPALITIES=("MATCH_KEY", "nunique"),
+            INDICATOR_RU=("INDICATOR_RU", "first"),
+            UNIT_RU=("UNIT_RU", "first"),
+            ATTRIBUTES=("ATTRIBUTES", "first"),
+        )
+    )
+
+    ranking["COVERAGE"] = (
+        ranking["N_MUNICIPALITIES"]
+        / base["MATCH_KEY"].nunique()
+    )
+
+    ranking["TOTAL_BONUS"] = (
+        ranking["ATTRIBUTES"]
+        .map(norm)
+        .apply(
+            lambda x: 0.03
+            if x in ("", "всего", "итого")
+            else 0
+        )
+    )
+
+    ranking["RATE_BONUS"] = (
+        ranking["UNIT_RU"]
+        .apply(lambda x: 0.02 if unit_is_rate(x) else 0)
+    )
+
+    ranking["SCORE"] = (
+        ranking["COVERAGE"]
+        + ranking["TOTAL_BONUS"]
+        + ranking["RATE_BONUS"]
+    )
+
+    best = ranking.sort_values(
+        ["SCORE", "N_MUNICIPALITIES"],
+        ascending=False,
+    ).iloc[0]
+
+    return (
+        selected[
+            selected["VARIABLE_KEY"].eq(best["VARIABLE_KEY"])
+        ].copy(),
+        best,
+    )
+
+
+# ============================================================
+# 8. 构建各概念、主题和最终RSVI
+# ============================================================
+result = base.copy()
+selection_records = []
+theme_concepts = {}
+
+for (
+    concept,
+    theme,
+    section,
+    include_pattern,
+    exclude_pattern,
+    direction,
+    per_capita,
+) in RULES:
+
+    section_rows = candidate[
+        candidate["SECTION"].eq(section)
+    ]
+
+    selected, information = select_best_variable(
+        section_rows,
+        include_pattern,
+        exclude_pattern,
+    )
+
+    if (
+        selected is None
+        or information["COVERAGE"] < MIN_INDICATOR_COVERAGE
+    ):
+        selection_records.append(
+            {
+                "CONCEPT": concept,
+                "THEME": theme,
+                "SELECTED": 0,
+                "COVERAGE": (
+                    0 if information is None
+                    else information["COVERAGE"]
+                ),
+            }
+        )
+        continue
+
+    vector = (
+        selected.groupby("MATCH_KEY", as_index=False)["VALUE"]
+        .median()
+    )
+
+    vector = result[
+        ["MATCH_KEY", "POPULATION_2019"]
+    ].merge(
+        vector,
+        on="MATCH_KEY",
+        how="left",
+    )
+
+    unit = str(information["UNIT_RU"])
+    values = vector["VALUE"].copy()
+
+    # “千人”转换为“人”
+    if (
+        re.search(r"тыс", norm(unit))
+        and not re.search(r"руб", norm(unit))
+    ):
+        values *= 1000
+
+    transform = "原单位"
+    if per_capita and not unit_is_rate(unit):
+        values = (
+            values
+            / vector["POPULATION_2019"]
+            * 10000
+        )
+        transform = "每万人"
+
+    concept_column = f"Z_{concept}"
+    vector[concept_column] = robust_z(values) * direction
+
+    result = result.merge(
+        vector[["MATCH_KEY", concept_column]],
+        on="MATCH_KEY",
+        how="left",
+    )
+
+    theme_concepts.setdefault(theme, []).append(concept_column)
+
+    selection_records.append(
+        {
+            "CONCEPT": concept,
+            "THEME": theme,
+            "SELECTED": 1,
+            "INDICATOR_RU": information["INDICATOR_RU"],
+            "UNIT_RU": unit,
+            "ATTRIBUTES": information["ATTRIBUTES"],
+            "COVERAGE": information["COVERAGE"],
+            "DIRECTION": (
+                "原值高=更脆弱"
+                if direction == 1
+                else "原值高=保护性更强"
+            ),
+            "TRANSFORM": transform,
+        }
+    )
+
+selection_report = pd.DataFrame(selection_records)
+selection_report.to_csv(
+    SELECTION_OUTPUT,
+    index=False,
+    encoding="utf-8-sig",
+)
+
+theme_columns = []
+all_concept_columns = []
+
+for theme, concept_columns in theme_concepts.items():
+    if not concept_columns:
+        continue
+
+    all_concept_columns.extend(concept_columns)
+
+    theme_raw = result[concept_columns].mean(
+        axis=1,
+        skipna=True,
+    )
+    available = result[concept_columns].notna().sum(axis=1)
+    theme_raw = theme_raw.where(available >= 1)
+
+    theme_column = f"RSVI_{theme}"
+    result[theme_column] = robust_z(theme_raw)
+    theme_columns.append(theme_column)
+
+if len(theme_columns) < MIN_THEMES:
+    raise RuntimeError(
+        f"只有{len(theme_columns)}个主题达到覆盖率要求，"
+        "不足以构建稳定RSVI。\n"
+        f"请查看：{SELECTION_OUTPUT}\n"
+        "确认指标名称后再调整RULES或降低覆盖率阈值。"
+    )
+
+result["N_THEMES_AVAILABLE"] = (
+    result[theme_columns].notna().sum(axis=1)
+)
+result["N_INDICATORS_AVAILABLE"] = (
+    result[all_concept_columns].notna().sum(axis=1)
+)
+
+overall_raw = (
+    result[theme_columns]
+    .mean(axis=1, skipna=True)
+    .where(result["N_THEMES_AVAILABLE"].ge(MIN_THEMES))
+)
+
+result["RSVI_Z_2018"] = robust_z(overall_raw)
+result["RSVI_PERCENTILE_2018"] = (
+    result["RSVI_Z_2018"].rank(
+        pct=True,
+        method="average",
+    )
+)
+result["VALID_RSVI"] = (
+    result["RSVI_Z_2018"].notna().astype("int8")
+)
+
+# ============================================================
+# 9. 面积与人口密度作为控制变量，不并入RSVI
+# ============================================================
+area_rows = candidate[candidate["SECTION"].eq(6)].copy()
+area_text = (
+    area_rows["INDICATOR_RU"]
+    + " "
+    + area_rows["UNIT_RU"]
+    + " "
+    + area_rows["ATTRIBUTES"]
+).map(norm)
+
+area_rows = area_rows[
+    area_text.str.contains(
+        r"площад.*территор|общая площадь|площадь муницип",
+        regex=True,
+        na=False,
+    )
+].copy()
+
+if not area_rows.empty:
+    area_rows["VARIABLE_KEY"] = (
+        area_rows["INDICATOR_RU"]
+        + "||"
+        + area_rows["UNIT_RU"]
+        + "||"
+        + area_rows["ATTRIBUTES"]
+    )
+
+    area_rank = (
+        area_rows.groupby("VARIABLE_KEY", as_index=False)
+        .agg(
+            N=("MATCH_KEY", "nunique"),
+            UNIT_RU=("UNIT_RU", "first"),
+        )
+        .sort_values("N", ascending=False)
+    )
+
+    best_area_key = area_rank.iloc[0]["VARIABLE_KEY"]
+    best_area_unit = str(area_rank.iloc[0]["UNIT_RU"])
+
+    area = (
+        area_rows[
+            area_rows["VARIABLE_KEY"].eq(best_area_key)
+        ]
+        .groupby("MATCH_KEY", as_index=False)["VALUE"]
+        .median()
+        .rename(columns={"VALUE": "AREA"})
+    )
+
+    unit_text = norm(best_area_unit)
+
+    if re.search(r"га|гектар", unit_text):
+        area["AREA_KM2"] = area["AREA"] / 100
+    elif re.search(r"м2|кв м", unit_text):
+        area["AREA_KM2"] = area["AREA"] / 1_000_000
+    else:
+        area["AREA_KM2"] = area["AREA"]
+
+    result = result.merge(
+        area[["MATCH_KEY", "AREA_KM2"]],
+        on="MATCH_KEY",
+        how="left",
+    )
+else:
+    result["AREA_KM2"] = np.nan
+
+result["POP_DENSITY_2019"] = (
+    result["POPULATION_2019"] / result["AREA_KM2"]
+)
+
+# ============================================================
+# 10. 输出市政总表
+# ============================================================
+municipal_columns = [
+    "REGION",
+    "MUNICIPALITY_RU",
+    "MUNICIPALITY_TYPE_RU",
+    "TERRITORY_CODE",
+    "MATCH_KEY",
+    "POPULATION_2019",
+    "URBAN_POPULATION_2019",
+    "RURAL_POPULATION_2019",
+    "URBAN_SHARE_2019",
+    "AREA_KM2",
+    "POP_DENSITY_2019",
+    *theme_columns,
+    "RSVI_Z_2018",
+    "RSVI_PERCENTILE_2018",
+    "N_THEMES_AVAILABLE",
+    "N_INDICATORS_AVAILABLE",
+    "VALID_RSVI",
+]
+
+result[municipal_columns].sort_values(
+    ["REGION", "MUNICIPALITY_RU"]
+).to_csv(
+    MUNICIPAL_OUTPUT,
+    index=False,
+    encoding="utf-8-sig",
+)
+
+
+# ============================================================
+# 11. 联邦主体汇总
+# 该表可直接与疾病日数据按 REGION 合并
+# ============================================================
+def weighted_mean(values, weights):
+    valid = (
+        values.notna()
+        & weights.notna()
+        & weights.gt(0)
+    )
+    if not valid.any():
+        return np.nan
+    return np.average(
+        values[valid],
+        weights=weights[valid],
+    )
+
+
+def weighted_sd(values, weights):
+    valid = (
+        values.notna()
+        & weights.notna()
+        & weights.gt(0)
+    )
+    if not valid.any():
+        return np.nan
+
+    mean = np.average(
+        values[valid],
+        weights=weights[valid],
+    )
+    return np.sqrt(
+        np.average(
+            (values[valid] - mean) ** 2,
+            weights=weights[valid],
+        )
+    )
+
+
+region_population_lookup = (
+    region_pop.set_index("REGION")["POPULATION_2019"]
+    .to_dict()
+)
+
+summary_records = []
+
+for region, group in result.groupby("REGION", observed=True):
+    valid = group[group["RSVI_Z_2018"].notna()].copy()
+
+    official_population = region_population_lookup.get(
+        region,
+        np.nan,
+    )
+    covered_population = valid["POPULATION_2019"].sum(
+        min_count=1
+    )
+    population_coverage = (
+        covered_population / official_population
+        if pd.notna(official_population)
+        and official_population > 0
+        else np.nan
+    )
+
+    record = {
+        "REGION": region,
+        "POPULATION_2019": official_population,
+        "N_MUNICIPALITIES_TOTAL": group["MATCH_KEY"].nunique(),
+        "N_MUNICIPALITIES_VALID": valid["MATCH_KEY"].nunique(),
+        "MUNICIPAL_POPULATION_COVERAGE": population_coverage,
+        "RSVI_MEAN_2018": valid["RSVI_Z_2018"].mean(),
+        "RSVI_SD_2018": valid["RSVI_Z_2018"].std(ddof=1),
+        "RSVI_IQR_2018": (
+            valid["RSVI_Z_2018"].quantile(0.75)
+            - valid["RSVI_Z_2018"].quantile(0.25)
+        ),
+        "RSVI_POP_WEIGHTED_MEAN_2018": weighted_mean(
+            valid["RSVI_Z_2018"],
+            valid["POPULATION_2019"],
+        ),
+        "RSVI_POP_WEIGHTED_SD_2018": weighted_sd(
+            valid["RSVI_Z_2018"],
+            valid["POPULATION_2019"],
+        ),
+        "URBAN_SHARE_2019": (
+            region_pop.loc[
+                region_pop["REGION"].eq(region),
+                "URBAN_SHARE_2019",
+            ].iloc[0]
+            if region in set(region_pop["REGION"])
+            else np.nan
+        ),
+        "IS_FEDERAL_CITY": int(
+            region in {"Moscow", "Saint Petersburg", "Sevastopol"}
+        ),
+    }
+
+    for theme_column in theme_columns:
+        record[f"{theme_column}_MEAN"] = valid[
+            theme_column
+        ].mean()
+        record[f"{theme_column}_SD"] = valid[
+            theme_column
+        ].std(ddof=1)
+
+    record["MAIN_ANALYSIS_ELIGIBLE"] = int(
+        record["N_MUNICIPALITIES_VALID"]
+        >= MIN_MUNICIPALITIES_PER_REGION
+        and (
+            pd.isna(record["MUNICIPAL_POPULATION_COVERAGE"])
+            or record["MUNICIPAL_POPULATION_COVERAGE"]
+            >= MIN_POPULATION_COVERAGE
+        )
+        and record["IS_FEDERAL_CITY"] == 0
+    )
+
+    summary_records.append(record)
+
+region_summary = (
+    pd.DataFrame(summary_records)
+    .sort_values("REGION")
+)
+
+region_summary.to_csv(
+    REGION_OUTPUT,
+    index=False,
+    encoding="utf-8-sig",
+)
+
+print("\nRSVI构建完成")
+print(f"市政单位总表：{MUNICIPAL_OUTPUT}")
+print(f"联邦主体分析表：{REGION_OUTPUT}")
+print(f"指标选择报告：{SELECTION_OUTPUT}")
+print(f"未匹配检查表：{UNMATCHED_OUTPUT}")
+print(
+    "主分析合格联邦主体数："
+    f"{region_summary['MAIN_ANALYSIS_ELIGIBLE'].sum()}"
+)
+print(
+    "\n后续将 01_Russia_COVID19_daily.csv 与"
+    " 03_Russia_federal_subject_RSVI2018_population2019.csv"
+    " 按 REGION 合并即可。"
+)

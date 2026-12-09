@@ -1,0 +1,106 @@
+{
+  "format": "ZIP (DEFLATE, level 9)",
+  "threshold_bytes": 26214400,
+  "note": "Extract each listed member into the archive parent directory before running. Existing source ZIPs remain compressed and are read directly by the code.",
+  "files": [
+    {
+      "unpacked_path": "covid19/germany/data/preprocessed/02_GERMANY_COVID_DAILY_KREIS.csv",
+      "archive_path": "covid19/germany/data/preprocessed/02_GERMANY_COVID_DAILY_KREIS.csv.zip",
+      "member": "02_GERMANY_COVID_DAILY_KREIS.csv",
+      "unpacked_bytes": 83235704,
+      "archive_bytes": 5044896,
+      "unpacked_sha256": "c026c011d6aea4ffc8e81b795f75eba61e6339ec9bf7f67971adda9c5c394554",
+      "archive_sha256": "f660999dfd7434c903852dd69ea5308eb4731a2a8829af53e317033d40cb99bb"
+    },
+    {
+      "unpacked_path": "covid19/germany/data/raw/Aktuell_Deutschland_SarsCov2_Infektionen.csv",
+      "archive_path": "covid19/germany/data/raw/Aktuell_Deutschland_SarsCov2_Infektionen.csv.zip",
+      "member": "Aktuell_Deutschland_SarsCov2_Infektionen.csv",
+      "unpacked_bytes": 413261580,
+      "archive_bytes": 33312835,
+      "unpacked_sha256": "fe87f5d2e29f0ccd95e9b7bc2cc61ff7ddb9bc4aa70abf9eeaeccac1cf33a3e1",
+      "archive_sha256": "dd08d6e17cfb3560538eb51f1577292a97c12489a5e8e544391069d327eb4960"
+    },
+    {
+      "unpacked_path": "covid19/russia/data/raw/Russia_COVID19_daily.txt",
+      "archive_path": "covid19/russia/data/raw/Russia_COVID19_daily.txt.zip",
+      "member": "Russia_COVID19_daily.txt",
+      "unpacked_bytes": 42533353,
+      "archive_bytes": 1345888,
+      "unpacked_sha256": "165d8e8b0ff3c193603c8e59f2e955afc030dac13c2685242411b7aced660eb0",
+      "archive_sha256": "8dcec5a2ba8c50a42edbb0c2054cb4d4b1727e4604efda92f135c0225bb39b43"
+    },
+    {
+      "unpacked_path": "covid19/usa/data/boundaries/COUNTY_BOUNDARY_2019_preprocessed.gpkg",
+      "archive_path": "covid19/usa/data/boundaries/COUNTY_BOUNDARY_2019_preprocessed.gpkg.zip",
+      "member": "COUNTY_BOUNDARY_2019_preprocessed.gpkg",
+      "unpacked_bytes": 128425984,
+      "archive_bytes": 76219779,
+      "unpacked_sha256": "8de3442e7cdfdd0f0e4f674c7c8189ea9e3d2e8837db4ad2c257ad1b4dc47968",
+      "archive_sha256": "c038711a8159a2bb8632ac8c9232e11ce380f768d6192c8b9e27f145389a7181"
+    },
+    {
+      "unpacked_path": "covid19/usa/data/plot_inputs/COVID_WEEKLY.csv",
+      "archive_path": "covid19/usa/data/plot_inputs/COVID_WEEKLY.csv.zip",
+      "member": "COVID_WEEKLY.csv",
+      "unpacked_bytes": 27252701,
+      "archive_bytes": 6939447,
+      "unpacked_sha256": "34602968f1fd6216e379508dcb88ff9da37d874ffa67c03d059660d257db315a",
+      "archive_sha256": "3f966a996b552e9f5d8ba80c5629033ecfc30cc87638a9844454272219f5b58c"
+    },
+    {
+      "unpacked_path": "covid19/usa/data/preprocessed/COVID19_US_COUNTY_WEEKLY_preprocessed.csv",
+      "archive_path": "covid19/usa/data/preprocessed/COVID19_US_COUNTY_WEEKLY_preprocessed.csv.zip",
+      "member": "COVID19_US_COUNTY_WEEKLY_preprocessed.csv",
+      "unpacked_bytes": 33038402,
+      "archive_bytes": 5536563,
+      "unpacked_sha256": "bce559fad026f16fefa11d48d78d84aedf95a5f178f21a66446d160ff000e23f",
+      "archive_sha256": "8fb5f26e80e61940db8d25a1e4d8f1aa83ef4180e6bdb79c711aa2e871fa20c7"
+    },
+    {
+      "unpacked_path": "covid19/usa/data/raw/daily/us-counties-2020.csv",
+      "archive_path": "covid19/usa/data/raw/daily/us-counties-2020.csv.zip",
+      "member": "us-counties-2020.csv",
+      "unpacked_bytes": 35871900,
+      "archive_bytes": 9129501,
+      "unpacked_sha256": "fd98d6c3a062c9e7f0ed10bc7d249601e0b2ee570f76e89d41101ec3aede3f25",
+      "archive_sha256": "002c45fc5bc6fc7f7dd79e9d13fd43d5ff31478448913ddf66b0479a2162a0d1"
+    },
+    {
+      "unpacked_path": "covid19/usa/data/raw/daily/us-counties-2021.csv",
+      "archive_path": "covid19/usa/data/raw/daily/us-counties-2021.csv.zip",
+      "member": "us-counties-2021.csv",
+      "unpacked_bytes": 50311433,
+      "archive_bytes": 13925025,
+      "unpacked_sha256": "0241a7b280c2c8d0c748acf61407c93f5299fb24248232c8c82f203cd81b7793",
+      "archive_sha256": "81253b63e04cf02f688e3dc0902c03f9da9f83f71c9f01ef884352331d35f1a1"
+    },
+    {
+      "unpacked_path": "covid19/usa/data/raw/daily/us-counties-2022.csv",
+      "archive_path": "covid19/usa/data/raw/daily/us-counties-2022.csv.zip",
+      "member": "us-counties-2022.csv",
+      "unpacked_bytes": 51200840,
+      "archive_bytes": 14453569,
+      "unpacked_sha256": "aca2381564bc370f71002d8c92efccb67ff5eee2083ada7ed3b8b0466240ac59",
+      "archive_sha256": "29cf131ff8aa3999b3ae4b89209cd9801b96b3cb76e7338814b7cd235ade9cff"
+    },
+    {
+      "unpacked_path": "covid19/usa/data/raw/daily/us-counties.csv",
+      "archive_path": "covid19/usa/data/raw/daily/us-counties.csv.zip",
+      "member": "us-counties.csv",
+      "unpacked_bytes": 104795654,
+      "archive_bytes": 28294949,
+      "unpacked_sha256": "dcb2715a71aaa2c9635f5b44594731bbba708c22fb202247790672e492a07ac0",
+      "archive_sha256": "eb6a07bc22ce4f890d3f8c596cc3bceed464d4722272a63665bbc54c171c9cf4"
+    },
+    {
+      "unpacked_path": "covid19/usa/data/raw/weekly/Weekly_United_States_COVID-19_Cases_and_Deaths_by_County_-_ARCHIVED.csv",
+      "archive_path": "covid19/usa/data/raw/weekly/Weekly_United_States_COVID-19_Cases_and_Deaths_by_County_-_ARCHIVED.csv.zip",
+      "member": "Weekly_United_States_COVID-19_Cases_and_Deaths_by_County_-_ARCHIVED.csv",
+      "unpacked_bytes": 28679256,
+      "archive_bytes": 5018483,
+      "unpacked_sha256": "1aa0ce8fa866962939c3453ed01d1e8f57d46a1a774ccb3cde77ca956f42c20d",
+      "archive_sha256": "143be7e64541a1df40bc33b38333e352965b4a2afc5d4d80d4e56b9b111828f9"
+    }
+  ]
+}
